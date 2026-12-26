@@ -1,0 +1,7 @@
+test:
+  adapter: mysql2
+  host: mysql
+  username: root
+  password: redmine
+  database: redmine_test
+  encoding: utf8mb4

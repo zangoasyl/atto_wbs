@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Legt Testdaten an (wiederholbar). dev/seed [500|2000] ergänzt ein großes Projekt.
+set -euo pipefail
+cd "$(dirname "$0")"
+# Unter welcher Adresse das Entwicklungssystem auf diesem Rechner antwortet, weiß Compose (Vorgabe:
+# 127.0.0.1:3777); seed.rb trägt sie als Redmines Hostnamen ein und nennt sie in seiner letzten Zeile.
+address=$(docker compose port redmine 3000)
+exec docker compose exec -T -u redmine -e ATTO_WBS_URL="http://$address" -e ATTO_WBS_HOST="$address" redmine bin/rails runner plugins/atto_wbs/dev/seed.rb "${1:-}"

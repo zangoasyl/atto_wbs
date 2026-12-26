@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Führt die Ruby-Tests des Plugins aus.
+#   dev/test-ruby                  alle Tests auf PostgreSQL
+#   dev/test-ruby mysql            alle Tests auf MariaDB
+#   dev/test-ruby pg test/unit/x_test.rb [-n name]      (auch -n "/der eine|der andere/")
+#   ATTO_FRESH=1 dev/test-ruby pg  Testdatenbank vorher neu aufbauen
+#   ATTO_RC=1 dev/test-ruby mysql  MariaDB mit READ COMMITTED (so verlangt es Redmine für MySQL; ohne das
+#                                  gilt die Vorgabe der Datenbank, REPEATABLE READ)
+set -euo pipefail
+cd "$(dirname "$0")"
+db="${1:-pg}"; shift || true
+case "$db" in
+  pg)    svc=db ;;
+  mysql) svc=mysql ;;
+  *) echo "Unbekannte Datenbank: $db (pg oder mysql)"; exit 2 ;;
+esac
+if [ "$#" -gt 0 ]; then
+  target="plugins/atto_wbs/$1"; shift
+else
+  target="plugins/atto_wbs/test"
+fi
+# Die Testdatenbank entsteht durch die echten Migrationen (Redmine und
+# Plugin). Rails würde sie sonst vor den Tests aus db/schema.rb neu aufbauen;
+# dabei gingen die Einträge der Plugin-Migrationen verloren, und der nächste
+# Lauf scheiterte an „Tabelle gibt es schon“. ATTO_FRESH=1 baut sie neu auf.
+fresh=""
+[ "${ATTO_FRESH:-}" = "1" ] && fresh="db:drop"
+docker compose --profile mysql up -d --wait "$svc" >/dev/null
+extra=()
+if [ "${ATTO_RC:-}" = "1" ] && [ "$db" = "mysql" ]; then
+  extra+=(-v "$PWD/database.mysql.rc.yml:/usr/src/redmine/config/database.mysql.yml:ro")
+fi
+docker compose --profile mysql run --rm --no-deps -T \
+  -e RAILS_ENV=test -e ATTO_DB="$db" ${extra[@]+"${extra[@]}"} redmine \
+  bash -c 'echo "config.active_record.maintain_test_schema = false" > config/additional_environment.rb; bin/rails $0 db:create db:migrate redmine:plugins:migrate >/tmp/prepare.log 2>&1 || { cat /tmp/prepare.log; exit 1; }; bin/rails test "$@"' "$fresh" "$target" "$@"

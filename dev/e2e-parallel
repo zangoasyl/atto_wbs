@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+# Browser-Tests in mehreren Browsern gleichzeitig – jeder gegen ein eigenes Wegwerf-Redmine mit eigener
+# Datenbank, damit sich die Läufe weder bremsen noch in die Quere kommen (ein Redmine im
+# Entwicklungsmodus bedient Anfragen nacheinander; e2e/limit.spec.js ändert eine globale Einstellung).
+#
+# Getestet wird der eingecheckte Stand (HEAD), nicht der Arbeitsbaum: Währenddessen lässt sich
+# weiterarbeiten. Voraussetzung: das Image von dev/up. Die Browser laufen im Playwright-Image.
+# Playwright selbst kommt aus node_modules (npm install); ein mit „git worktree add“ angelegter
+# Arbeitsbaum hat keines und nimmt das des Haupt-Arbeitsbaums.
+#
+#   dev/e2e-parallel                    alle drei Browser
+#   dev/e2e-parallel firefox webkit     nur diese
+#   dev/e2e-parallel chromium -- e2e/save.spec.js -g Konflikt     was nach -- steht, geht an Playwright
+#
+# Je Browser entsteht ein Protokoll unter .e2e-parallel/<browser>.log; am Ende steht je Browser eine
+# Zeile. Rückgabewert 1, wenn ein Lauf scheitert.
+#
+# Auf einem Rechner läuft immer nur ein Aufruf: Die Namen der Compose-Projekte (attowbs-e2e-<browser>),
+# die Ports (3781–3783) und der eingefrorene Baum stehen fest. Ein zweiter Aufruf – auch aus einem
+# anderen Arbeitsbaum – wird sofort mit Rückgabewert 3 abgewiesen und fasst nichts an.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root=$PWD
+work=$root/.e2e-parallel
+tree=$work/baum
+
+browsers=()
+extra=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --) shift; extra=("$@"); break ;;
+    chromium|firefox|webkit) browsers+=("$1"); shift ;;
+    *) echo "Unbekannter Browser: $1 (möglich: chromium, firefox, webkit)"; exit 2 ;;
+  esac
+done
+[ ${#browsers[@]} -gt 0 ] || browsers=(chromium firefox webkit)
+
+# Die Sperre kommt vor allem anderen, auch vor dem Aufräumen beim Beenden: Ein zweiter Aufruf nähme dem
+# laufenden sonst den Baum und die Container weg. Sie hängt am Prozess und fällt mit ihm. Ihr Ort steht
+# fest – nicht unter $TMPDIR, das je Sitzung ein anderes sein kann –, denn Namen und Ports gelten für
+# den ganzen Rechner.
+lock=/tmp/attowbs-e2e-parallel.lock
+if command -v flock >/dev/null 2>&1; then
+  [ -e "$lock" ] || (umask 0; : >"$lock") 2>/dev/null || true
+  exec 9<"$lock"
+  if ! flock -n 9; then
+    holder=$(cat "$lock" 2>/dev/null || true)
+    echo "dev/e2e-parallel läuft auf diesem Rechner schon${holder:+ ($holder)}. Ein zweiter Lauf nähme ihm Baum, Ports und Container weg: abgewiesen, nichts angefasst. Später noch einmal."
+    exit 3
+  fi
+  echo "PID $$ in $root seit $(date '+%H:%M:%S')" >"$lock" 2>/dev/null || true
+else
+  echo 'Hinweis: flock fehlt – gleichzeitige Aufrufe auf diesem Rechner werden nicht abgewiesen.'
+fi
+
+port_of() {
+  case "$1" in chromium) echo 3781 ;; firefox) echo 3782 ;; webkit) echo 3783 ;; esac
+}
+compose() {
+  local browser=$1; shift
+  ATTO_WBS_PORT=$(port_of "$browser") ATTO_WBS_TREE=$tree \
+    docker compose -p "attowbs-e2e-$browser" -f "$root/dev/docker-compose.e2e.yml" "$@"
+}
+# Der Container mit den Browsern eines Laufs. Sein Name steht fest, damit das Aufräumen ihn findet.
+player() {
+  echo "attowbs-e2e-$1-playwright"
+}
+cleanup() {
+  local pid browser
+  # Endet das Skript vorzeitig, sind die Läufe noch unterwegs. Erst sie beenden, samt dem, was sie
+  # gerade ausführen – sonst führe einer nach dem Abräumen noch etwas hoch –, dann die Container.
+  # jobs nennt nur, was noch läuft: Eine längst vergebene Prozessnummer trifft es nicht.
+  for pid in $(jobs -p); do
+    # shellcheck disable=SC2046
+    kill "$pid" $(pgrep -P "$pid" 2>/dev/null || true) 2>/dev/null || true
+  done
+  wait 2>/dev/null || true
+  for browser in "${browsers[@]}"; do
+    docker rm -f "$(player "$browser")" >/dev/null 2>&1 || true
+    compose "$browser" down -v --remove-orphans >/dev/null 2>&1 || true
+  done
+  git worktree remove --force "$tree" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+docker image inspect attowbs-dev:7.0.4 >/dev/null 2>&1 || { echo 'Das Image attowbs-dev:7.0.4 fehlt: zuerst dev/up.'; exit 1; }
+mkdir -p "$work"
+git worktree remove --force "$tree" >/dev/null 2>&1 || true
+git worktree prune
+if ! added=$(git worktree add --detach "$tree" HEAD 2>&1); then
+  echo "Der eingefrorene Baum ließ sich nicht anlegen:"
+  echo "$added"
+  echo "Liegt dort der Rest eines abgebrochenen Laufs, dann von Hand: rm -rf $tree && git worktree prune"
+  exit 1
+fi
+echo "Stand: $(git -C "$tree" log -1 --format='%h %s')"
+modules=$root/node_modules
+if [ ! -e "$modules/@playwright/test/package.json" ]; then
+  # Der erste Eintrag der Liste ist immer der Haupt-Arbeitsbaum.
+  modules=$(git worktree list --porcelain | sed -n '1s/^worktree //p')/node_modules
+fi
+[ -e "$modules/@playwright/test/package.json" ] || { echo "Playwright fehlt in $root/node_modules und in $modules: zuerst npm install."; exit 1; }
+playwright_version=$(node -p 'require(process.argv[1]).version' "$modules/@playwright/test/package.json")
+
+# Ein Lauf: Redmine hochfahren, Testdaten anlegen, Tests fahren. Alles ins Protokoll des Browsers.
+run() {
+  local browser=$1 port url up=
+  port=$(port_of "$browser")
+  url=http://127.0.0.1:$port
+  # Reste eines hart abgebrochenen Laufs nähmen diesem die frische Datenbank und den Namen des
+  # Browser-Containers. Unter der Sperre gehören sie niemandem mehr.
+  docker rm -f "$(player "$browser")" >/dev/null 2>&1 || true
+  compose "$browser" down -v --remove-orphans >/dev/null 2>&1 || true
+  compose "$browser" up -d
+  for _ in $(seq 1 180); do
+    if [ "$(curl -s -o /dev/null -w '%{http_code}' "$url/" || true)" = "200" ]; then up=1; break; fi
+    sleep 2
+  done
+  if [ -z "$up" ]; then
+    echo "Redmine antwortet nach 6 Minuten nicht unter $url: Abbruch für $browser. Das Ende seines Protokolls:"
+    compose "$browser" logs --no-log-prefix --tail 30 redmine || true
+    return 1
+  fi
+  # Redmine kennt sich unter der Adresse, unter der die Browser es ansprechen (siehe unten), nicht unter
+  # dem veröffentlichten Port: Der dient nur der Warteschleife oben.
+  compose "$browser" exec -T -u redmine -e ATTO_WBS_HOST=127.0.0.1:3000 redmine bin/rails runner plugins/atto_wbs/dev/seed.rb | tail -1
+  # Der Browser läuft im Playwright-Image (es bringt alle drei Browser samt Systembibliotheken mit) und
+  # teilt sich das Netz mit seinem Redmine: Dort ist Redmine unter 127.0.0.1:3000 zu erreichen, und was
+  # sonst auf dem Rechner geschieht – etwa ein Container, der startet –, bricht keine Seite ab
+  # (Chromium verwirft laufende Anfragen, sobald sich das Netz seines Rechners ändert).
+  # Playwright und seine Pakete kommen aus node_modules (siehe oben), schreibgeschützt eingebunden:
+  # Der eingefrorene Stand liegt im Container darunter, Node findet sie von dort aus.
+  docker run --rm --name "$(player "$browser")" --network "container:$(compose "$browser" ps -q redmine)" --ipc host \
+    -v "$modules":/work/node_modules:ro -v "$work":/work/.e2e-parallel -w /work/.e2e-parallel/baum \
+    -e ATTO_WBS_BROWSERS="$browser" -e ATTO_WBS_URL=http://127.0.0.1:3000 \
+    "mcr.microsoft.com/playwright:v${playwright_version}-noble" \
+    /work/node_modules/.bin/playwright test -c e2e/playwright.config.js --output "/work/.e2e-parallel/ergebnisse-$browser" "${extra[@]}"
+}
+
+declare -A pids
+for browser in "${browsers[@]}"; do
+  run "$browser" >"$work/$browser.log" 2>&1 &
+  pids[$browser]=$!
+done
+
+failed=0
+for browser in "${browsers[@]}"; do
+  if wait "${pids[$browser]}"; then outcome=bestanden; else outcome=GESCHEITERT; failed=1; fi
+  # Ohne Ergebniszeile – Redmine kam nicht hoch, Playwright fand keinen Test – findet grep nichts und
+  # meldet das als Fehler. Die Auswertung geht trotzdem weiter: Die anderen Browser laufen noch.
+  counts=$(grep -E '^\s+[0-9]+ (passed|failed|flaky|skipped|did not run)' "$work/$browser.log" | tr -s ' ' | tr '\n' ',' | sed 's/,$//' || true)
+  echo "$browser: $outcome –${counts:- kein Ergebnis} (Protokoll: .e2e-parallel/$browser.log)"
+done
+exit $failed

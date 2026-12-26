@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Prüft das Paket so, wie es installiert wird: ein frisches Redmine 7.0.4 im
+# Produktionsmodus unter dem Unterpfad /redmine, das Plugin aus dem Paket nach
+# der Anleitung installiert, Browser-Tests dagegen, dann Deinstallation und
+# erneute Installation. Dabei hält dev/prod-leftovers.rb fest, was nach der
+# Deinstallation auf dem Server bleibt und bleiben darf (README,
+# „Deinstallieren“) – und dass es nach der erneuten Installation wieder gilt.
+#   dev/prod-check [pg|mysql] [--keep]     --keep lässt das System danach laufen
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+db="${1:-pg}"
+keep="${2:-}"
+case "$db" in pg|mysql) ;; *) echo "Aufruf: dev/prod-check [pg|mysql] [--keep]" >&2; exit 2 ;; esac
+service="redmine-$db"
+host="127.0.0.1:3779"
+url="http://$host/redmine"
+state="$(mktemp -d)"
+
+compose() { docker compose -f dev/docker-compose.prod.yml --profile "$db" "$@"; }
+inside() { compose exec -T -u redmine "$service" "$@"; }
+step() { printf '\n== %s\n' "$*"; }
+fail() { echo "FEHLER: $*" >&2; exit 1; }
+status() { curl -s -o /dev/null -w '%{http_code}' "$1" || true; }
+wait_up() {
+  local code=000
+  for _ in $(seq 1 150); do
+    code=$(status "$url/login")
+    [ "$code" = 200 ] && return 0
+    sleep 2
+  done
+  compose logs --tail 60 "$service" >&2
+  fail "Redmine antwortet nicht ($url/login → $code)"
+}
+install_plugin() {
+  docker cp "$state/atto_wbs" "$(compose ps -q "$service")":/usr/src/redmine/plugins/atto_wbs
+  inside bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+  compose restart "$service" > /dev/null
+  wait_up
+}
+# Was das Plugin auf dem Server hinterlässt, gegen den Stand $1 geprüft (installed, removed, reinstalled).
+leftovers() { compose exec -T -u redmine -e ATTO_WBS_LEFTOVERS="$1" "$service" bin/rails runner - < dev/prod-leftovers.rb; }
+browser() { ATTO_WBS_URL="$url" ATTO_WBS_STATE="$state/state.json" ATTO_WBS_PHASE="$1" npx playwright test -c e2e/playwright.config.js e2e/prod.spec.js; }
+cleanup() {
+  if [ "$keep" = "--keep" ]; then echo "System läuft weiter: $url (beenden: docker compose -f dev/docker-compose.prod.yml --profile $db down -v)"
+  else compose down -v --remove-orphans > /dev/null 2>&1 || true; fi
+  rm -rf "$state"
+}
+trap cleanup EXIT
+
+step "Paket bauen"
+dev/package
+version=$(sed -n "s/.*VERSION = '\(.*\)'.*/\1/p" lib/atto_wbs.rb)
+tar -xzf "pkg/atto_wbs-$version.tar.gz" -C "$state"
+
+step "Frisches Redmine 7.0.4 starten ($db, Produktionsmodus, Unterpfad /redmine)"
+compose down -v --remove-orphans > /dev/null 2>&1 || true
+compose up -d
+wait_up
+[ "$(status "$url/projects/x/atto_wbs")" != 200 ] || fail "attoWBS antwortet schon vor der Installation"
+
+step "Installieren wie in der Anleitung: Ordner kopieren, migrieren, neu starten"
+install_plugin
+
+step "Testdaten"
+# dev/seed.rb setzt dabei auch Redmines Hostnamen (ATTO_WBS_HOST). Gezeigt wird die Schlusszeile des
+# Skripts; im Produktionsmodus schreibt Rails sein Protokoll in dieselbe Ausgabe, die letzte Zeile ist
+# deshalb nicht immer die des Skripts. Scheitert das Skript oder fehlt seine Schlusszeile, endet die
+# Prüfung hier.
+compose exec -T -u redmine -e ATTO_WBS_SEED_ANYWHERE=wegwerf-system -e ATTO_WBS_HOST="$host" -e ATTO_WBS_URL="$url" "$service" bin/rails runner - < dev/seed.rb \
+  | grep '^Fertig\.' || fail "Die Testdaten ließen sich nicht anlegen (dev/seed.rb lief nicht bis zum Ende)"
+# Ob der Hostname danach steht, wird nachgelesen: Redmine speichert eine Einstellung, die es nicht
+# annimmt, ohne Fehler nicht.
+found=$(inside bin/rails runner 'puts "Hostname=#{Setting.host_name}"' | sed -n 's/^Hostname=//p') || fail "Redmines Hostname ließ sich nicht nachlesen"
+[ "$found" = "$host" ] || fail "Redmines Hostname steht auf „$found“ statt auf „$host“"
+
+step "Browser-Tests unter $url"
+browser install
+
+step "Vor der Deinstallation: was auf dem Server über das Plugin steht"
+leftovers installed
+
+step "Deinstallieren wie in der Anleitung"
+inside bundle exec rake redmine:plugins:migrate NAME=atto_wbs VERSION=0 RAILS_ENV=production
+compose exec -T -u root "$service" rm -rf plugins/atto_wbs
+compose restart "$service" > /dev/null
+wait_up
+leftovers removed
+project=$(sed -n 's/.*"identifier":"\([^"]*\)".*/\1/p' "$state/state.json")
+[ "$(status "$url/projects/$project")" = 302 ] || [ "$(status "$url/projects/$project")" = 200 ] || fail "Redmine zeigt das Projekt ohne das Plugin nicht"
+[ "$(status "$url/projects/$project/atto_wbs")" = 404 ] || fail "Die Karte antwortet noch, obwohl das Plugin entfernt ist"
+echo "Redmine läuft ohne das Plugin."
+
+step "Erneut installieren: Was geblieben ist, gilt wieder; die Karte beginnt ohne gespeicherte Anordnung"
+install_plugin
+leftovers reinstalled
+browser reinstall
+
+step "Alles in Ordnung ($db)"

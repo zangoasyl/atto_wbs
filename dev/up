@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Startet das Entwicklungs-Redmine und wartet, bis es antwortet.
+set -euo pipefail
+cd "$(dirname "$0")"
+docker compose up -d --build redmine
+printf 'Warte auf http://127.0.0.1:3777 '
+for _ in $(seq 1 120); do
+  if [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3777/ || true)" = "200" ]; then
+    echo " bereit."; exit 0
+  fi
+  printf '.'; sleep 2
+done
+echo " keine Antwort. Protokoll: docker compose -f dev/docker-compose.yml logs redmine"; exit 1

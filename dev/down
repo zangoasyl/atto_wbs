@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Hält das Entwicklungssystem an (Daten bleiben erhalten).
+set -euo pipefail
+cd "$(dirname "$0")"
+docker compose --profile mysql stop

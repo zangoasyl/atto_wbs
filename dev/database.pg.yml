@@ -1,0 +1,14 @@
+development:
+  adapter: postgresql
+  host: db
+  username: redmine
+  password: redmine
+  database: redmine_dev
+  encoding: utf8
+test:
+  adapter: postgresql
+  host: db
+  username: redmine
+  password: redmine
+  database: redmine_test
+  encoding: utf8

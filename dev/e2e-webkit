@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Browser-Tests in WebKit. WebKit braucht Systembibliotheken (GTK 4, GStreamer …),
+# die nicht jeder Rechner hat: Die Tests laufen deshalb im Playwright-Image, gegen
+# das Redmine dieses Rechners (dev/up). Weitere Argumente gehen an Playwright,
+# z. B.   dev/e2e-webkit e2e/smoke.spec.js
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+version=$(node -p "require('./node_modules/@playwright/test/package.json').version")
+exec docker run --rm --network host --ipc host \
+  -v "$PWD":/work -w /work \
+  -e ATTO_WBS_BROWSERS=webkit -e ATTO_WBS_URL="${ATTO_WBS_URL:-http://127.0.0.1:3777}" \
+  "mcr.microsoft.com/playwright:v${version}-noble" \
+  npx playwright test -c e2e/playwright.config.js "$@"

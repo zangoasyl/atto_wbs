@@ -1,0 +1,670 @@
+de:
+  label_atto_wbs: attoWBS
+  project_module_atto_wbs: attoWBS
+  atto_wbs_plugin_description: "Mindmap der Ticket-Hierarchie: anlegen, umhängen, anordnen, auswerten."
+  permission_view_atto_wbs: attoWBS ansehen
+  permission_edit_atto_wbs_layout: Anordnung speichern
+  atto_wbs:
+    settings:
+      max_issues: Ladegrenze (Tickets je Karte)
+      max_issues_hint: Hat eine Karte mehr Tickets, werden nur die offenen geladen.
+      warnings: Warnhinweise in der Karte
+      warnings_hint: "Abgewählte Hinweise erscheinen in keiner Karte."
+      warn_overdue: "Überfällig (fällig vor heute und offen)"
+      warn_blocked: Blockiert durch ein offenes Ticket
+      warn_unassigned: Ohne Zuständige
+      warn_unestimated: "Ohne Schätzung (Tickets ohne Unteraufgaben)"
+      warn_stale: Lange unverändert
+      stale_days: "„Lange unverändert“ ab (Tagen)"
+      stale_days_hint: "Ein offenes Ticket gilt als lange unverändert, wenn es länger als so viele Tage nicht geändert wurde (1 bis 3650)."
+    errors:
+      invalid_request: "Die Anfrage ist fehlerhaft oder zu groß (höchstens %{max} Änderungen, %{nodes} Knoten der Anordnung und %{frames} Rahmen je Anfrage)."
+      invalid_settle: Die Anfrage ist fehlerhaft aufgebaut.
+      save_superseded: "Dieses Speichern wurde nicht mehr ausgeführt: Die Karte hatte schon nachgesehen, was daraus wurde. Gespeichert ist davon nichts."
+      save_duplicate: "Dieses Speichern ist schon einmal angekommen und wird nicht noch einmal ausgeführt."
+      save_given_up: "Dieses Speichern wurde vor seinem Ende abgebrochen. Ein Teil davon kann gespeichert sein – was, zeigt der Stand in Redmine."
+      invalid_change: Die Änderung ist unvollständig oder fehlerhaft aufgebaut.
+      invalid_details: Die Anfrage ist fehlerhaft oder nennt mehr als %{max} Tickets.
+      invalid_comment: Die Anfrage ist fehlerhaft aufgebaut.
+      query_not_found: "Diese Abfrage gibt es nicht (mehr), oder du darfst sie nicht verwenden."
+      query_invalid: "Die Abfrage lässt sich nicht auswerten: %{message}"
+      comment_empty: Der Kommentar ist leer.
+      comment_not_allowed: Keine Berechtigung, dieses Ticket zu kommentieren.
+      comment_uncertain: "Es steht nicht fest, ob der Kommentar gespeichert ist. Sieh im Verlauf des Tickets nach, bevor du ihn noch einmal sendest."
+      issue_gone: Das Ticket gibt es nicht mehr.
+      internal: Unerwarteter Fehler beim Speichern. Einzelheiten stehen im Protokoll von Redmine.
+      project_not_in_map: Das Zielprojekt gehört nicht zu dieser Karte.
+      parent_not_found: Das Oberticket gibt es nicht mehr, oder es ist in dieser Karte nicht sichtbar.
+      project_mismatch: Das neue Oberticket liegt in einem anderen Projekt als das Ticket.
+      not_allowed_add: Keine Berechtigung, in diesem Projekt Tickets anzulegen.
+      not_allowed_edit: Keine Berechtigung, dieses Ticket zu bearbeiten.
+      not_allowed_delete: Keine Berechtigung, dieses Ticket zu löschen.
+      not_allowed_delete_descendant: "Keine Berechtigung, die Unteraufgabe #%{id} zu löschen."
+      field_not_allowed: "„%{field}“ lässt sich hier nicht auf diesen Wert setzen (Recht, Workflow oder abgeleiteter Wert)."
+      has_time_entries: Auf dem Ticket oder seinen Unteraufgaben ist Zeit gebucht. attoWBS löscht solche Tickets nicht; das geht nur in Redmine selbst.
+      busy: "Nicht gespeichert: Jemand anderes ändert gerade Tickets, die Redmine dafür braucht, und das dauert. Speichere in einem Augenblick noch einmal."
+      hidden_descendants: Unter dem Ticket hängen Unteraufgaben, die du nicht sehen darfst. attoWBS löscht sie nicht mit; das geht nur in Redmine selbst.
+      outdated_save: "Diese Seite ist älter als das Plugin auf dem Server. Es wurde nichts gespeichert. Lade die Seite neu; was noch nicht gespeichert ist, bietet sie dir danach als Entwurf an."
+      outdated_page: "Nicht gelöscht: Das Ticket hat sich bewegt, seit diese Seite geladen wurde – wohl nur durch dich. Die Seite ist älter als das Plugin auf dem Server und kann das nicht unterscheiden. Lade sie neu; was noch nicht gespeichert ist, bietet sie dir danach als Entwurf an."
+      layout_not_allowed: Keine Berechtigung, die Anordnung dieser Karte zu speichern.
+      layout_failed: "Das Speichern ist gescheitert und wurde vollständig zurückgenommen – etwa weil gerade jemand anderes dieselben Knoten oder Rahmen speichert. Bitte noch einmal speichern; Einzelheiten stehen im Protokoll von Redmine."
+    js:
+      loading: Karte wird geladen …
+      map_label: Mindmap der Ticket-Hierarchie
+      toolbar: Werkzeuge der Karte
+      fit: Einpassen
+      fit_hint: Ganze Karte zeigen
+      zoom: Zoom
+      zoom_in: Vergrößern
+      zoom_out: Verkleinern
+      show_closed: Erledigte zeigen
+      color_by: Färben
+      color_by_hint: Wonach die Tickets eingefärbt werden
+      density: Karte
+      density_hint: Wie viel eine Karte zeigt
+      density_compact: Kompakt
+      density_standard: Standard
+      density_detailed: Ausführlich
+      group_by: Ansicht
+      group_by_hint: "Die Tickets in ihrer Hierarchie zeigen – oder dieselben Tickets nach einem Feld gruppiert"
+      group_by_none: Hierarchie
+      group_by_fixed_version_id: nach Version
+      group_by_assigned_to_id: nach Zuständigen
+      group_by_status_id: nach Status
+      group_by_tracker_id: nach Tracker
+      group_by_priority_id: nach Priorität
+      legend: Legende
+      legend_none: ohne
+      legend_show: Legende ausklappen
+      legend_hide: Legende einklappen
+      legend_entry_hint: "Klicken hebt diese Tickets hervor. Auf ein Ticket ziehen setzt den Wert."
+      menu: Menü
+      menu_loading: "Lädt …"
+      menu_failed: Die Werte konnten nicht geladen werden.
+      menu_empty: Keine Werte zur Auswahl
+      menu_many: "%{count} Tickets"
+      menu_new_issue: Neues Ticket im Projekt
+      menu_open: In Redmine öffnen
+      menu_detach: Von Oberticket lösen
+      key_tab: Tab
+      key_enter: Enter
+      key_delete: Entf
+      key_shift_f: Umschalt+F
+      key_space: Leertaste
+      help_hint: "Tastenkürzel und Mausgesten (?)"
+      changes_pick_hint: Zeigt das Ticket in der Karte
+      details: Details
+      details_hint: "Details der Auswahl rechts ein- oder ausblenden (I)"
+      panel_none: "Wähle ein Ticket, um seine Details zu sehen und zu ändern."
+      panel_new: Neues Ticket
+      panel_tickets_none: Keine Tickets in der Karte
+      panel_tickets_one: "%{count} Ticket"
+      panel_tickets_many: "%{count} Tickets"
+      panel_many_hint: Was du hier wählst, gilt für alle gewählten Tickets.
+      panel_too_many: "Für mehr als 100 Tickets zeigt die Seitenleiste keine Felder. Setze Werte über das Kontextmenü oder die Legende."
+      panel_mixed: (verschieden)
+      panel_changed: "Geändert, noch nicht gespeichert"
+      panel_removed: Zum Löschen vorgemerkt
+      panel_failed: Die Angaben zu dieser Auswahl ließen sich nicht laden.
+      panel_failed_auth: "Du bist nicht mehr angemeldet. Melde dich in einem anderen Tab an und versuche es dann erneut."
+      panel_retry: Erneut versuchen
+      panel_gone: "Dieses Ticket gibt es in Redmine nicht mehr, oder du darfst es nicht sehen."
+      panel_edit: Bearbeiten
+      panel_apply: Übernehmen
+      panel_no_description: Keine Beschreibung
+      panel_description_raw: "Noch nicht gespeichert – formatiert erscheint der Text nach dem Speichern."
+      panel_history: Verlauf
+      panel_history_empty: Noch keine Einträge
+      panel_history_more_one: 1 älterer Eintrag in Redmine
+      panel_history_more: "%{count} ältere Einträge in Redmine"
+      panel_someone: Unbekannt
+      panel_comment: Kommentar
+      panel_comment_hint: "Wird sofort gespeichert, unabhängig von „Speichern“"
+      panel_comment_save: Kommentar speichern
+      comment_error_auth: "Du bist nicht mehr angemeldet. Melde dich in einem anderen Tab an und versuche es erneut."
+      comment_error_forbidden: Du darfst dieses Ticket nicht kommentieren.
+      comment_error_gone: Das Ticket gibt es nicht mehr.
+      comment_error_network: "Der Kommentar ließ sich nicht speichern. Bitte versuche es erneut."
+      comment_error_open: "Es steht nicht fest, ob der Kommentar gespeichert ist. Sieh im Verlauf des Tickets nach, bevor du ihn noch einmal sendest."
+      selected_count: "%{count} gewählt"
+      drop_child_many: "%{count} Tickets werden Unteraufgaben von „%{target}“"
+      drop_top_many: "%{count} Tickets werden oberste Tickets in „%{target}“"
+      drop_insert_many: "%{count} Tickets hier einreihen"
+      drop_switch_many: "%{text} – wechseln ins Projekt „%{project}“"
+      switch_count_one: "1 Ticket wechselt in das Projekt „%{to}“."
+      switch_count: "%{count} Tickets wechseln in das Projekt „%{to}“."
+      sum:
+        title: Summen des Asts
+        estimated: Geschätzt
+        spent: Gebucht
+        done: Fortschritt
+        period: Zeitraum
+        tickets: Tickets
+        open_of: "%{open} von %{total} offen"
+        from: "ab %{date}"
+        until: "bis %{date}"
+        range: "%{from} – %{to}"
+        group_title: "Summen der Gruppe"
+      warn:
+        title: Warnungen
+        legend_hint: Klicken hebt die Tickets mit dieser Warnung hervor.
+        overdue: "Überfällig seit %{date}"
+        blocked: "Blockiert durch %{ids}"
+        unassigned: Niemandem zugewiesen
+        unestimated: Ohne Schätzung
+        stale: "Seit %{days} Tagen unverändert"
+        count_one: 1 Warnung
+        count: "%{count} Warnungen"
+        below_one: 1 Ticket mit Warnung im Ast
+        below: "%{count} Tickets mit Warnung im Ast"
+        short:
+          overdue: Überfällig
+          blocked: Blockiert
+          unassigned: Ohne Zuständige
+          unestimated: Ohne Schätzung
+          stale: Lange unverändert
+      focus:
+        set: Nur diesen Ast zeigen
+        leave: Ganze Karte
+        leave_menu: Ganze Karte zeigen
+        leave_hint: "Zeigt wieder die ganze Karte (Umschalt+F)"
+        path_label: Weg zum gezeigten Ast
+        path_title: "Gezeigter Ast:"
+        gone_up: Der gewählte Ast ist nicht (mehr) sichtbar. Die Karte zeigt den nächsten Ast darüber.
+        gone_all: Der gewählte Ast ist nicht (mehr) sichtbar. Die Karte zeigt wieder alles.
+      minimap:
+        button: Übersicht
+        hint: "Übersichtsfenster unten rechts ein- oder ausblenden (M)"
+      find:
+        label: In der Karte suchen
+        placeholder: "Suchen …"
+        hint: "Betreff oder Nummer suchen (Strg+F). Enter springt zum nächsten Treffer, Umschalt+Enter zum vorigen."
+        next: Nächster Treffer
+        prev: Voriger Treffer
+      filter:
+        button: Filter
+        button_count: "Filter (%{count})"
+        hint: Tickets nach Status, Person, Tracker, Version, Priorität oder einer gespeicherten Abfrage filtern
+        title: Filter
+        status: Status
+        assignee: Zugewiesen an
+        tracker: Tracker
+        version: Zielversion
+        priority: Priorität
+        query: Abfrage
+        any: alle
+        open: offen
+        closed: erledigt
+        me: ich
+        nobody: niemand
+        no_version: ohne Version
+        no_query: keine
+        problems: Nur Tickets mit Warnung
+        mode: Was nicht passt
+        mode_highlight: tritt zurück
+        mode_only: wird ausgeblendet
+        info: "%{shown} von %{total} Tickets"
+        reset: Zurücksetzen
+        reapply: Neu anwenden
+        reapply_hint: Blendet aus, was nach deinen Änderungen nicht mehr passt, und wertet die Abfrage neu aus
+        stale: "Einige gezeigte Tickets passen nicht (mehr) zum Filter."
+        shows_closed: Erledigte Tickets werden jetzt gezeigt.
+        query_loading: "Die Abfrage wird geladen …"
+        query_failed: Die Abfrage ließ sich nicht auswerten.
+        query_gone: Die Abfrage gibt es nicht mehr, oder du darfst sie nicht sehen.
+        closed_hidden: "Der Filter sucht erledigte Tickets, sie sind aber ausgeblendet."
+        closed_unloaded: "Der Filter sucht erledigte Tickets. Diese Karte hat sie nicht geladen, weil sie zu groß ist."
+      cut:
+        cut: Ausschneiden
+        paste: Hier einfügen
+        cancel: Vormerken aufheben
+        pending_one: "„%{subject}“ ist zum Umhängen vorgemerkt. Wähle das Ziel und drücke %{key}+V – oder „Hier einfügen“ im Kontextmenü."
+        pending_many: "%{count} Tickets sind zum Umhängen vorgemerkt. Wähle das Ziel und drücke %{key}+V – oder „Hier einfügen“ im Kontextmenü."
+        nothing: Es ist nichts zum Umhängen vorgemerkt.
+        no_target: "Wähle das Ticket oder Projekt, unter das eingefügt werden soll."
+      help:
+        title: Bedienung der Karte
+        keyboard: Tastatur
+        mouse_title: Maus
+        close: Schließen
+        key_names:
+          ctrl: Strg
+          shift: Umschalt
+          delete: Entf
+          space: Leertaste
+        keys:
+          arrows: Zum Nachbarn wechseln
+          extend: Nachbarn zur Auswahl hinzunehmen
+          all: Alle gezeigten Tickets wählen
+          child: Unteraufgabe anlegen
+          sibling: Geschwister anlegen
+          rename: Umbenennen
+          remove: Zum Löschen vormerken
+          cut: Zum Umhängen vormerken
+          paste: Vorgemerkte Tickets unter den gewählten Knoten hängen
+          toggle: Ast auf- oder zuklappen
+          undo: Rückgängig
+          redo: Wiederholen
+          save: Speichern
+          zoom: Vergrößern und verkleinern
+          fit: Ganze Karte einpassen
+          menu: Kontextmenü öffnen
+          find: In der Karte suchen
+          focus: Nur den Ast des gewählten Knotens zeigen
+          unfocus: Wieder die ganze Karte zeigen
+          details: Details ein- oder ausblenden
+          minimap: Übersichtsfenster ein- oder ausblenden
+          help: Diese Hilfe
+          escape: "Suche beenden, dann die Hervorhebung aufheben, dann die Auswahl"
+        mouse:
+          select: Klick wählt einen Knoten, Klick ins Leere hebt die Auswahl auf.
+          multi: "Strg+Klick nimmt ein Ticket zur Auswahl hinzu oder heraus, Umschalt+Klick nimmt es hinzu."
+          rename: Klick auf den Betreff eines gewählten Tickets benennt es um.
+          focus: "Doppelklick auf einen Knoten mit Unterknoten zeigt nur seinen Ast; Doppelklick auf dessen Mitte zeigt wieder alles."
+          move: "Ein Ticket auf ein anderes ziehen: Es wird dessen Unteraufgabe."
+          insert: "Zwischen Geschwister ziehen: Es reiht sich dort ein."
+          free: "Ins Leere ziehen – oder mit gedrückter Alt-Taste überallhin: Der Knoten liegt frei, sein Ast wandert mit."
+          value: "Ein Ticket auf einen Eintrag der Legende ziehen (oder umgekehrt): Es bekommt diesen Wert."
+          regroup: "Ansicht „nach …“: Ein Ticket in eine andere Gruppe ziehen setzt deren Wert. Hierarchie und Anordnung ändern sich dort nicht."
+          menu: Rechtsklick öffnet das Kontextmenü.
+          frame: "„Rahmen“ im Kontextmenü legt einen beschrifteten Rahmen um einen Ast oder um die Auswahl. Doppelklick auf die Beschriftung ändert sie, Rechtsklick darauf ändert Farbe oder entfernt den Rahmen."
+          decor: "Im Kontextmenü: „Astfarbe“ färbt die Linien eines Asts, „Symbole“ setzt bis zu drei Zeichen an einen Knoten. Beides gehört zur gemeinsamen Anordnung."
+          pan: Auf der leeren Fläche ziehen verschiebt den Ausschnitt.
+          zoom: "Mausrad oder zwei Finger: vergrößern und verkleinern."
+          export: "„Export“ in der Werkzeugleiste: die Karte als PNG, als SVG oder über den Druckdialog als PDF – wahlweise mit Titel, Datum und Legende."
+          present: "„Präsentation“ in der Werkzeugleiste: die Karte im Vollbild, Ast für Ast. Weiter mit → oder Klick, beenden mit Esc."
+      decor:
+        color: Astfarbe
+        no_color: keine
+        color_grouped: "Astfarben färben die Linien der Hierarchie. Schalte dafür auf „Hierarchie“ zurück."
+        icons: Symbole
+        icons_clear: Alle Symbole entfernen
+        no_icons: Hier ist kein Symbol vergeben.
+        colors:
+          red: Rot
+          orange: Orange
+          yellow: Gelb
+          green: Grün
+          teal: Türkis
+          blue: Blau
+          violet: Violett
+          pink: Rosa
+          grey: Grau
+        icon_names:
+          flag: Flagge
+          star: Stern
+          question: Frage
+          attention: Achtung
+          check: Haken
+          clock: Uhr
+          idea: Idee
+          risk: Risiko
+          lock: Schloss
+          pin: Stecknadel
+        color_named: "Astfarbe %{color}"
+      frame:
+        title: Rahmen
+        new_branch: Rahmen um diesen Ast
+        new_selection: Rahmen um die Auswahl
+        unnamed: Rahmen ohne Beschriftung
+        rename: Beschriften
+        color: Farbe
+        remove: Rahmen entfernen
+        label: Beschriftung des Rahmens
+        member_of: "Rahmen: %{names}"
+      export:
+        button: Export
+        hint: Karte als Bild, als SVG oder als PDF ausgeben
+        title: Karte exportieren
+        format: Format
+        format_png: PNG (Bild)
+        format_svg: SVG (Vektorgrafik)
+        format_pdf: PDF oder Drucken
+        area: Bereich
+        area_all: Ganze Karte
+        area_view: Aktueller Ausschnitt
+        scale: Auflösung
+        scale_1: einfach
+        scale_2: doppelt
+        scale_3: dreifach
+        paper: Papier
+        paper_a4: A4
+        paper_a3: A3
+        paper_letter: Letter
+        orientation_landscape: Querformat
+        orientation_portrait: Hochformat
+        extras: Mit aufs Blatt
+        with_title: Titel
+        with_date: Datum
+        with_legend: Legende
+        pdf_hint: "Es öffnet sich der Druckdialog des Browsers. Für eine PDF-Datei wähle dort „Als PDF speichern“."
+        confirm: Exportieren
+        print: "Drucken …"
+        reduced: "Die Karte ist sehr groß: Das Bild wurde mit geringerer Auflösung erzeugt (%{percent} % statt %{wanted} %)."
+        failed: Der Export ist nicht gelungen.
+        working: "Das Bild wird erzeugt …"
+        reduced_small: "Die Karte ist sehr groß: Das Bild wurde mit geringerer Auflösung erzeugt (%{percent} % statt %{wanted} %) und kann unscharf wirken. SVG und PDF bleiben in jeder Größe scharf."
+        which: "%{type} von %{time} (%{area})"
+        which_scaled: "%{type} von %{time} (%{area}, %{scale})"
+        result: "%{which} – %{text}"
+      present:
+        button: Präsentation
+        hint: Karte im Vollbild Schritt für Schritt vorführen
+        title: Präsentation
+        depth: Schritte
+        depth_1: Das Gesamtbild, dann jeder Hauptast
+        depth_2: "Dazu die Äste der zweiten Ebene"
+        depth_3: "Dazu die Äste der zweiten und dritten Ebene"
+        keys: "Weiter mit →, Leertaste oder Klick, zurück mit ←, beenden mit Esc. Gezeigt wird die Karte, wie sie gerade aufgeklappt ist; ändern lässt sich währenddessen nichts."
+        start: Starten
+        prev: Zurück
+        next: Weiter
+        close: Präsentation beenden
+        step: "Schritt %{index} von %{total}"
+        gone: "Die Präsentation wurde beendet: Die Karte zeigt nicht mehr alles, was vorgeführt werden sollte."
+      drop_value: "Setzt %{field} auf „%{value}“"
+      drop_value_many: "Setzt %{field} bei %{count} Tickets auf „%{value}“"
+      drop_clear: "Leert %{field}"
+      drop_clear_many: "Leert %{field} bei %{count} Tickets"
+      expand: Ast ausklappen
+      collapse: Ast einklappen
+      empty: Dieses Projekt hat noch keine Tickets.
+      all_closed: Alle Tickets sind erledigt. „Erledigte zeigen“ blendet sie ein.
+      filter_empty: Zum Filter passt gerade kein Ticket.
+      closed_excluded: "Diese Karte ist sehr groß. Geladen sind nur die offenen Tickets. Erledigte fehlen und zählen in den Summen nicht mit."
+      truncated: "Diese Karte ist zu groß. Geladen sind nur die ersten %{count} offenen Tickets. Alles Übrige fehlt und zählt in den Summen nicht mit."
+      show_closed_unavailable: Erledigte Tickets sind in dieser Karte nicht geladen.
+      ext_parent:
+        outside: "Oberticket #%{id} liegt außerhalb dieser Karte."
+        omitted_closed: "Oberticket #%{id} ist erledigt und deshalb nicht geladen: Die Karte ist sehr groß."
+        omitted_cut: "Oberticket #%{id} ist nicht geladen: Die Karte ist zu groß."
+      error_auth: Du bist nicht mehr angemeldet. Bitte lade die Seite neu und melde dich an.
+      error_forbidden: Du darfst diese Karte nicht ansehen.
+      error_server: Die Karte konnte nicht geladen werden. Bitte lade die Seite neu.
+      error_network: Keine Verbindung zum Server. Bitte prüfe das Netz und lade die Seite neu.
+      empty_editable: Dieses Projekt hat noch keine Tickets. Mit „Unteraufgabe“ legst du das erste an.
+      undo: Rückgängig
+      redo: Wiederholen
+      undo_hint: Letzten Schritt zurücknehmen (Strg+Z)
+      redo_hint: Zurückgenommenen Schritt wiederholen (Strg+Y)
+      add_child: Unteraufgabe
+      add_child_hint: Unteraufgabe zum gewählten Ticket anlegen (Tab)
+      add_sibling: Geschwister
+      add_sibling_hint: Ticket neben dem gewählten anlegen (Enter)
+      rename: Umbenennen
+      rename_hint: Betreff ändern (F2)
+      remove: Löschen
+      remove_hint: Zum Löschen vormerken (Entf)
+      restore: Wiederherstellen
+      restore_hint: Löschen zurücknehmen
+      subject_label: Betreff
+      save: Speichern
+      save_count: "Speichern (%{count})"
+      save_hint: Alle Änderungen nach Redmine schreiben (Strg+S)
+      changes: Änderungen
+      changes_hint: Ungespeicherte Änderungen ansehen
+      changes_title: Ungespeicherte Änderungen
+      changes_empty: Keine ungespeicherten Änderungen.
+      changes_close: Liste schließen
+      discard: Verwerfen
+      discard_hint: Diese Änderung zurücknehmen
+      resolve_mine: Meinen Wert durchsetzen
+      resolve_theirs: Fremden Stand behalten
+      resolve_delete: Trotzdem löschen
+      resolve_keep: Ticket behalten
+      saving: Speichern …
+      saving_progress: "Speichern … %{done} von %{total}"
+      saved_one: 1 Änderung gespeichert.
+      saved_many: "%{count} Änderungen gespeichert."
+      saved_partly: "%{saved} gespeichert, %{failed} nicht gespeichert. Die Änderungsliste nennt die Gründe."
+      saved_partly_plain: "%{saved} gespeichert, %{failed} nicht gespeichert."
+      saved_gone_one: 1 Ticket gab es nicht mehr.
+      saved_gone_many: "%{count} Tickets gab es nicht mehr."
+      saved_layout: Anordnung gespeichert.
+      saved_layout_partly_one: "Anordnung gespeichert, bis auf 1 Knoten: Es gibt ihn nicht mehr, oder du siehst ihn nicht mehr."
+      saved_layout_partly_many: "Anordnung gespeichert, bis auf %{count} Knoten: Es gibt sie nicht mehr, oder du siehst sie nicht mehr."
+      saved_layout_invalid_one: "Anordnung gespeichert, bis auf 1 Knoten: Seine Position liegt zu weit weg, oder seine Angaben sind ungültig."
+      saved_layout_invalid_many: "Anordnung gespeichert, bis auf %{count} Knoten: Ihre Position liegt zu weit weg, oder ihre Angaben sind ungültig."
+      save_layout_rejected: "Die Anordnung wurde nicht gespeichert: %{message}"
+      save_layout_failed: "Die Anordnung wurde nicht gespeichert (%{reason}). Sie bleibt hier erhalten; speichere später noch einmal."
+      save_layout_unsettled: "Bei der Anordnung ist die Verbindung zum Server abgebrochen. Sie bleibt hier erhalten; beim nächsten Speichern prüft die Karte zuerst, was davon schon angekommen ist."
+      save_layout_settled: "Bei der Anordnung ist die Verbindung zum Server abgebrochen. Die Karte hat nachgesehen: Was davon noch nicht in Redmine steht, bleibt hier erhalten – speichere noch einmal."
+      layout_reason_auth: du bist nicht mehr angemeldet
+      layout_reason_forbidden: keine Berechtigung
+      layout_reason_taken: ein anderer Tab hat sie übernommen
+      layout_reason_network: der Server war nicht erreichbar
+      save_error_auth: Speichern nicht möglich – du bist nicht mehr angemeldet. Deine Änderungen bleiben hier erhalten; melde dich in einem zweiten Tab an und speichere dann hier erneut.
+      save_error_forbidden: Speichern nicht möglich – du darfst in dieser Karte nichts ändern. Deine Änderungen bleiben hier erhalten.
+      save_error_invalid: "Speichern nicht möglich – Redmine hat die Anfrage abgelehnt: %{message}"
+      save_error_unsettled: Speichern fehlgeschlagen – die Verbindung zum Server ist abgebrochen. Deine Änderungen bleiben hier erhalten; beim nächsten Speichern prüft die Karte zuerst, was schon angekommen ist.
+      save_error_settled: Beim Speichern ist die Verbindung zum Server abgebrochen. Die Karte zeigt jetzt den Stand aus Redmine; was noch nicht gespeichert ist, steht in der Änderungsliste.
+      save_error_offline: Speichern nicht möglich – der Server ist gerade nicht erreichbar. Es wurde nichts gesendet; deine Änderungen bleiben hier erhalten.
+      save_error_gone: Speichern nicht möglich – das Projekt dieser Karte gibt es in Redmine nicht mehr. Es wurde nichts gespeichert.
+      draft_offer: "Es gibt ungespeicherte Änderungen vom %{time}. Wiederherstellen? Bis du entschieden hast, ist das Bearbeiten gesperrt."
+      draft_restore: Wiederherstellen
+      draft_discard: Verwerfen
+      draft_stale: Vom Entwurf gilt nichts mehr – alles steht schon so in Redmine.
+      draft_stale_noted: "Vom Entwurf ist nichts wiederherzustellen – aber nicht alles steht in Redmine so, wie der Entwurf es wollte (siehe Hinweis)."
+      draft_in_doubt: "Vor dem Neuladen blieb der Ausgang eines Speicherns offen. Ob Änderungen an Beschreibung oder weiteren Feldern in Redmine angekommen sind, ließ sich gerade nicht nachsehen. Die Karte gilt so lange als ungespeichert; „Speichern“ sieht zuerst nach."
+      change_new_under: "Neu: %{subject} unter %{target}"
+      change_new_project: "Neu: %{subject} im Projekt %{project}"
+      change_field: "%{ref} %{field}: %{from} → %{to}"
+      change_parent: "%{ref} jetzt unter %{target}"
+      change_top: "%{ref} jetzt oberstes Ticket in %{project}"
+      change_detach: "%{ref} wird vom Oberticket %{parent} gelöst und oberstes Ticket in %{project}"
+      change_project: "%{ref} wechselt ins Projekt %{project}"
+      change_project_one: "%{ref} wechselt mit 1 Unteraufgabe ins Projekt %{project}"
+      change_project_many: "%{ref} wechselt mit %{count} Unteraufgaben ins Projekt %{project}"
+      change_delete: "Löscht %{ref}"
+      change_delete_one: "Löscht %{ref} und 1 Unteraufgabe"
+      change_delete_many: "Löscht %{ref} und %{count} Unteraufgaben"
+      value_empty: (leer)
+      value_yes: Ja
+      value_no: Nein
+      quoted: "„%{text}“"
+      new_mark: "%{text} (neu)"
+      held_conflict: Inzwischen in Redmine geändert
+      held_conflict_field: "%{field} – dein Wert: %{mine} · in Redmine: %{theirs}"
+      held_conflict_field_by: "%{field} – dein Wert: %{mine} · in Redmine: %{theirs} (%{by}, %{at})"
+      held_changed: Das Ticket wurde seit dem Laden geändert.
+      held_descendants: Das Ticket hat inzwischen weitere Unteraufgaben bekommen.
+      held_descendant_changed: "Unteraufgaben wurden seit dem Laden geändert: %{refs}."
+      held_rejected: Von Redmine abgelehnt
+      held_skipped: Zurückgehalten
+      held_parent_failed: Das Oberticket konnte nicht gespeichert werden.
+      held_more: "Mitgelöscht würde jetzt auch, was vorher nicht dazugehörte: %{refs}."
+      held_unloaded: "Darunter hängen auch Tickets, die diese Karte nicht lädt (etwa erledigte, wenn sie sonst zu groß wäre): %{refs}. „Trotzdem löschen“ löscht sie mit."
+      held_gone: "Hängt nicht mehr darunter und wird hier nicht mitgelöscht: %{refs}."
+      held_goes_with: "Wird zusammen mit %{refs} gelöscht. Dort steht, warum das noch nicht ging."
+      held_child_stays: "Vorher muss noch wegziehen, was darunter hängt: %{refs}. Solange dieser Umzug offen ist, wird nicht gelöscht."
+      fields:
+        subject: Betreff
+        description: Beschreibung
+        tracker_id: Tracker
+        status_id: Status
+        priority_id: Priorität
+        assigned_to_id: Zugewiesen an
+        fixed_version_id: Zielversion
+        start_date: Beginn
+        due_date: Abgabedatum
+        estimated_hours: Geschätzter Aufwand
+        done_ratio: "% erledigt"
+        parent_id: Übergeordnetes Ticket
+        project_id: Projekt
+      cancel: Abbrechen
+      drop_child: "Wird Unteraufgabe von „%{target}“"
+      drop_top: "Wird oberstes Ticket in „%{target}“"
+      drop_switch: "%{text} – wechselt ins Projekt „%{project}“"
+      drop_free: Frei ablegen
+      drop_insert: Hier einreihen
+      drop_insert_under: "%{text}, hier eingereiht"
+      drop_project_fixed: Projekte lassen sich anordnen, aber nicht umhängen.
+      free_mark: Frei platziert
+      layout_not_saved: Du darfst die Anordnung nicht speichern. Was du verschiebst oder gestaltest, gilt nur bis zum Neuladen.
+      layout_too_far: Weiter weg lässt sich ein Knoten nicht ablegen. Er liegt jetzt so weit von seinem Elternknoten entfernt, wie es geht.
+      reset_position: Position zurücksetzen
+      reset_position_hint: Den gewählten Knoten wieder in die Reihe seiner Geschwister stellen
+      reset_layout: Neu anordnen
+      reset_layout_hint: Die ganze Karte wieder selbsttätig anordnen
+      reset_layout_title: Karte neu anordnen?
+      reset_layout_text: "Alle Knoten kehren an ihren selbsttätig berechneten Platz zurück: Freie Positionen, festgelegte Seiten und Reihenfolgen entfallen."
+      reset_layout_keeps: Astfarben, Symbole und Rahmen bleiben.
+      reset_layout_shared: Nach dem Speichern gilt das für alle, die diese Karte öffnen.
+      reset_layout_private: Das gilt nur für dich und nur bis zum Neuladen.
+      change_layout_one: "Anordnung: 1 Knoten geändert"
+      change_layout_many: "Anordnung: %{count} Knoten geändert"
+      change_frames_one: "Anordnung: 1 Rahmen geändert"
+      change_frames_many: "Anordnung: %{count} Rahmen geändert"
+      switch_title: Projekt wechseln?
+      switch_one: "„%{subject}“ wechselt aus dem Projekt „%{from}“ in das Projekt „%{to}“."
+      switch_with_one: "„%{subject}“ und 1 Unteraufgabe wechseln aus dem Projekt „%{from}“ in das Projekt „%{to}“."
+      switch_many: "„%{subject}“ und %{count} Unteraufgaben wechseln aus dem Projekt „%{from}“ in das Projekt „%{to}“."
+      switch_effects: "Redmine passt die Tickets beim Speichern an:"
+      switch_version: Version und Kategorie entfallen, wenn es sie im Zielprojekt nicht gibt.
+      switch_tracker: Der Tracker wird ersetzt, wenn das Zielprojekt ihn nicht kennt.
+      switch_relations: Beziehungen zu anderen Tickets werden gelöscht, sofern Redmine projektübergreifende Beziehungen nicht erlaubt.
+      switch_time: Gebuchte Zeiten wandern ins neue Projekt.
+      switch_when: Bis zum Speichern lässt sich der Wechsel zurücknehmen.
+      switch_confirm: Verschieben
+      rules:
+        no_selection: Wähle zuerst ein Ticket aus.
+        removed: Zum Löschen vorgemerkte Tickets lassen sich nicht bearbeiten.
+        closed: Dieses Projekt ist geschlossen.
+        no_add: Du darfst in diesem Projekt keine Tickets anlegen.
+        no_subtasks: Du darfst in diesem Projekt keine Unteraufgaben verwalten.
+        is_project: Projekte lassen sich in der Karte nicht bearbeiten.
+        no_edit: Du darfst dieses Ticket nicht bearbeiten.
+        no_delete: Du darfst dieses Ticket nicht löschen.
+        no_delete_below: Du darfst nicht alle Unteraufgaben dieses Tickets löschen.
+        self: Ein Ticket kann nicht unter sich selbst hängen.
+        own_descendant: Ein Ticket kann nicht unter einer eigenen Unteraufgabe hängen.
+        same_parent: Das Ticket hängt schon dort.
+        no_add_target: Du darfst im Zielprojekt keine Tickets anlegen.
+        discard_blocked: Diese Änderung lässt sich nicht einzeln verwerfen, weil das Ticket sonst unter einer eigenen Unteraufgabe hinge.
+        not_deleted: Dieses Ticket ist nicht zum Löschen vorgemerkt.
+        nothing_to_undo: Es gibt nichts zurückzunehmen.
+        nothing_to_redo: Es gibt nichts zu wiederholen.
+        nothing_to_save: Es gibt nichts zu speichern.
+        is_root: Die Mitte der Karte bleibt, wo sie ist.
+        not_free: Der Knoten ist nicht frei platziert.
+        nothing_arranged: In dieser Karte ist nichts von Hand angeordnet.
+        only_conflicts: Entscheide zuerst die Konflikte in der Änderungsliste.
+        draft_pending: Entscheide zuerst oben, ob die ungespeicherten Änderungen wiederhergestellt werden sollen.
+        draft_taken: "Ein anderer Tab hat diese Änderungen übernommen. Entscheide zuerst oben, was hier mit ihnen geschieht."
+        busy: Die Karte speichert gerade.
+        details_pending: Die Angaben zu diesem Ticket werden noch geladen.
+        nothing_selected: Wähle zuerst ein Ticket aus.
+        many_selected: Das geht nur mit einem einzelnen Ticket.
+        focus_root: "Die Mitte des gezeigten Asts bekommt hier kein Geschwister – es läge außerhalb. Zeige dafür die ganze Karte (Umschalt+F)."
+        grouped: "In der Ansicht nach Gruppen lassen sich Hierarchie und Anordnung nicht ändern. Schalte dafür auf „Hierarchie“ zurück."
+        icons_full: Mehr als drei Symbole trägt ein Knoten nicht.
+        field_readonly: Dieses Feld darfst du bei diesem Ticket nicht ändern.
+        field_derived: Redmine berechnet diesen Wert aus den Unteraufgaben oder dem Status.
+        field_hidden: Dieses Feld ist für den Tracker des Tickets abgeschaltet.
+        field_missing: Dieses Feld gibt es bei diesem Ticket nicht.
+        field_required: Dieses Feld darf nicht leer sein.
+        value_not_allowed: Dieser Wert ist nicht für alle gewählten Tickets erlaubt.
+        value_not_allowed_one: Dieser Wert ist für dieses Ticket nicht erlaubt.
+        same_value: Das Ticket hat diesen Wert schon.
+        same_value_many: Alle gewählten Tickets haben diesen Wert schon.
+        no_outside_parent: Das Ticket hat kein Oberticket außerhalb der Karte.
+        not_saved_yet: Das Ticket ist noch nicht gespeichert.
+        not_a_choice: Für dieses Feld gibt es keine Auswahl.
+        bad_date: "Bitte ein Datum in der Form JJJJ-MM-TT eingeben."
+        bad_hours: "Bitte Stunden als Zahl eingeben, zum Beispiel 2,5 oder 1:30."
+        bad_percent: Bitte eine ganze Zahl von 0 bis 100 eingeben.
+        bad_int: Bitte eine ganze Zahl eingeben.
+        bad_float: Bitte eine Zahl eingeben.
+        bad_value: Dieser Wert passt nicht zum Feld.
+        details_gone: "Dieses Ticket gibt es in Redmine nicht mehr, oder du darfst es nicht sehen."
+      lost_move_one: "Der Umzug von %{ref} entfällt: Das Ziel steht nicht mehr in der Karte."
+      lost_move_many: "%{count} Umzüge entfallen, weil ihr Ziel nicht mehr in der Karte steht: %{refs}."
+      lost_refused_one: "Der Umzug von %{ref} entfällt – Redmine hat ihn abgelehnt: %{reason}."
+      lost_refused_many: "%{count} Umzüge entfallen, weil Redmine sie abgelehnt hat: %{refs}."
+      lost_refused_ref: "%{ref} (%{reason})"
+      lost_created_one: "Das Oberticket des neuen Tickets %{ref} steht nicht mehr in der Karte. Das Ticket hängt jetzt an der Kartenmitte."
+      lost_created_many: "%{count} neue Tickets haben ihr Oberticket verloren und hängen jetzt an der Kartenmitte: %{refs}."
+      lost_deleted_one: "Das Löschen von %{ref} war schon in Redmine angekommen und lässt sich nicht zurücknehmen."
+      lost_deleted_many: "%{count} Tickets waren schon in Redmine gelöscht; das lässt sich nicht zurücknehmen: %{refs}."
+      lost_stuck_one: "Der Umzug von %{ref} war schon in Redmine angekommen und lässt sich hier nicht zurücknehmen: Das frühere Oberticket liegt nicht in der Karte. Hänge das Ticket bei Bedarf in Redmine zurück, sofern es das frühere Oberticket noch gibt."
+      lost_stuck_many: "%{count} Umzüge waren schon in Redmine angekommen und lassen sich hier nicht zurücknehmen, weil ihr früheres Oberticket nicht in der Karte liegt: %{refs}. Hänge die Tickets bei Bedarf in Redmine zurück, sofern es ihr früheres Oberticket noch gibt."
+      lost_stuck_ref: "%{ref} (vorher unter %{parent})"
+      lost_appeared_one: "Das neue Ticket %{ref} war schon in Redmine angelegt, bevor du es entfernt hast. Es steht jetzt in der Karte und ist ausgewählt; willst du es nicht, lösche es dort, sofern du es darfst."
+      lost_appeared_many: "%{count} neue Tickets waren schon in Redmine angelegt, bevor du sie entfernt hast: %{refs}. Sie stehen jetzt in der Karte; willst du sie nicht, lösche sie dort, sofern du es darfst."
+      lost_dropped_one: "Die Änderungen an %{ref} entfallen und stehen auch nicht in Redmine: Das Ticket steht nicht mehr in der Karte."
+      lost_dropped_many: "Die Änderungen an %{count} Tickets, die nicht mehr in der Karte stehen, entfallen und stehen auch nicht in Redmine: %{refs}."
+      lost_hidden_one: "Die Änderungen an %{ref} sind gespeichert. Das Ticket ist jetzt erledigt und steht deshalb nicht mehr in der Karte: Sie ist so groß, dass sie erledigte Tickets nicht lädt."
+      lost_hidden_many: "Die Änderungen an %{count} Tickets sind gespeichert. Die Tickets sind jetzt erledigt und stehen deshalb nicht mehr in der Karte, die so groß ist, dass sie erledigte Tickets nicht lädt: %{refs}."
+      list_more: "%{list} und %{count} weitere"
+      save_settled: "Nachgesehen: Alles stand schon in Redmine."
+      save_settled_noted: "Nachgesehen: Es ist nichts mehr zu speichern – aber nicht alles steht in Redmine so, wie die Karte es zuletzt zeigte (siehe Hinweis)."
+      save_looked: "Nachgesehen: Nicht alles steht in Redmine. Die Änderungsliste zeigt, was noch offen ist."
+      saved_frames_partly_one: "1 Rahmen wurde nicht gespeichert: Es gibt ihn oder seine Tickets nicht mehr, oder du siehst sie nicht mehr."
+      saved_frames_partly_many: "%{count} Rahmen wurden nicht gespeichert: Es gibt sie oder ihre Tickets nicht mehr, oder du siehst sie nicht mehr."
+      saved_frames_invalid_one: "1 Rahmen wurde nicht gespeichert: Seine Angaben sind ungültig."
+      saved_frames_invalid_many: "%{count} Rahmen wurden nicht gespeichert: Ihre Angaben sind ungültig."
+      saved_frames_full_one: "1 Rahmen wurde nicht gespeichert: Ein Rahmen fasst höchstens 500 Knoten."
+      saved_frames_full_many: "%{count} Rahmen wurden nicht gespeichert: Ein Rahmen fasst höchstens 500 Knoten."
+      panel_gone_all: "Die gewählten Tickets gibt es in Redmine nicht mehr, oder du darfst sie nicht sehen."
+      panel_many_gone_one: "1 der gewählten Tickets gibt es in Redmine nicht mehr, oder du darfst es nicht sehen. Die Felder gelten für die übrigen."
+      panel_many_gone_many: "%{count} der gewählten Tickets gibt es in Redmine nicht mehr, oder du darfst sie nicht sehen. Die Felder gelten für die übrigen."
+      panel_locked_some: "%{fields}: %{reason}"
+      comment_lost: "Kommentar zu %{ticket}: %{reason}"
+      comment_lost_show: "Ticket zeigen"
+      tab_out: "Mit Esc und dann Tab verlässt du die Karte."
+      draft_in_doubt_auth: "Vor dem Neuladen blieb der Ausgang eines Speicherns offen. Ob Änderungen an Beschreibung oder weiteren Feldern in Redmine angekommen sind, ließ sich nicht nachsehen: Du bist nicht mehr angemeldet. Die Karte gilt so lange als ungespeichert; melde dich in einem zweiten Tab an – „Speichern“ sieht dann zuerst nach."
+      lost_vanished_one: "Die zurückgenommene Änderung an %{ref} kann schon in Redmine angekommen sein. Das Ticket steht nicht mehr in der Karte – prüfe es bitte in Redmine."
+      lost_vanished_many: "Zurückgenommene Änderungen an %{count} Tickets können schon in Redmine angekommen sein; die Tickets stehen nicht mehr in der Karte: %{refs}. Prüfe sie bitte in Redmine."
+      lost_unknown_one: "Für %{ref} ließ sich nicht nachsehen, ob die zurückgenommene Änderung an Beschreibung oder weiteren Feldern in Redmine angekommen ist. Prüfe das Ticket bitte in Redmine."
+      lost_unknown_many: "Für %{count} Tickets ließ sich nicht nachsehen, ob zurückgenommene Änderungen an Beschreibung oder weiteren Feldern in Redmine angekommen sind: %{refs}. Prüfe sie bitte in Redmine."
+      save_settled_unsure: "Nachgesehen: Es ist nichts mehr zu speichern – ob alles in Redmine so steht, wie die Karte es zuletzt zeigte, ließ sich aber nicht für jedes Ticket klären (siehe Hinweis)."
+      draft_stale_unsure: "Vom Entwurf ist nichts wiederherzustellen – ob alles in Redmine so steht, wie der Entwurf es wollte, ließ sich aber nicht für jedes Ticket klären (siehe Hinweis)."
+      draft_offer_in_doubt: "Es gibt ungespeicherte Änderungen vom %{time}. Beim letzten Speichern ging die Antwort verloren – es ist offen, was davon in Redmine angekommen ist; beim Wiederherstellen sieht die Karte nach. Wiederherstellen? Bis du entschieden hast, ist das Bearbeiten gesperrt."
+      save_error_busy: "Redmine arbeitet noch am letzten Speichern. Es wurde nichts gesendet; deine Änderungen bleiben hier erhalten. Speichere später noch einmal – die Karte fragt dann zuerst nach, was angekommen ist."
+      save_error_unsettled_busy: "Beim Speichern ist die Verbindung zum Server abgebrochen, Redmine arbeitet aber noch daran. Deine Änderungen bleiben hier erhalten, und du kannst weiterarbeiten. Speichere später noch einmal – die Karte fragt dann zuerst nach, was angekommen ist."
+      draft_restore_busy: "Redmine arbeitet noch am letzten Speichern. Deshalb steht noch nicht fest, was vom Entwurf angekommen ist. Versuche es später noch einmal – oder arbeite trotzdem weiter: Dann wartet nur „Speichern“, bis das geklärt ist."
+      draft_restore_failed: "Der Entwurf ließ sich gerade nicht wiederherstellen: Beim letzten Speichern blieb offen, was angekommen ist, und das Nachsehen in Redmine ist gescheitert. Versuche es noch einmal – oder arbeite trotzdem weiter: Dann wartet nur „Speichern“, bis das geklärt ist."
+      draft_restore_auth: "Der Entwurf ließ sich nicht wiederherstellen: Beim letzten Speichern blieb offen, was angekommen ist, und zum Nachsehen bist du nicht mehr angemeldet. Melde dich in einem zweiten Tab an und versuche es dann noch einmal – oder arbeite trotzdem weiter: Dann wartet nur „Speichern“, bis das geklärt ist."
+      save_error_settled_none: "Beim Speichern ist die Verbindung zum Server abgebrochen. Die Karte hat nachgesehen und zeigt jetzt den Stand aus Redmine; es ist nichts mehr zu speichern."
+      save_error_void: "Speichern fehlgeschlagen – auch der zweite Versuch kam nicht in Redmine an. Was in der Änderungsliste steht, ist nicht gespeichert; speichere es noch einmal."
+      save_error_superseded: "Nicht gespeichert – ein anderer Tab hat diese Änderungen übernommen. Arbeite dort weiter."
+      save_error_taken: "Nicht gesendet – ein anderer Tab hat diese Änderungen übernommen. Arbeite dort weiter."
+      save_settled_void: "Nachgesehen: Was beim letzten Speichern offen blieb, ist nicht gespeichert, und es ist nichts mehr zu speichern."
+      save_waiting: "Redmine arbeitet noch am letzten Speichern. Die Karte wartet und fragt von selbst wieder nach, höchstens zwei Minuten lang."
+      save_waiting_stop: "Nicht länger warten"
+      draft_restore_open: "Trotzdem weiterarbeiten"
+      draft_open: "Der Entwurf ist wieder da. Was vom letzten Speichern in Redmine angekommen ist, steht noch nicht fest; bis dahin kann ein neues Ticket doppelt in der Karte stehen. „Speichern“ fragt zuerst nach – es geht nichts zweimal hinaus."
+      draft_answered: "Vom letzten Speichern vor dem Neuladen: %{result}"
+      draft_void: "Das letzte Speichern vor dem Neuladen ist nicht in Redmine angekommen: Nichts davon ist gespeichert."
+      draft_nothing_left: "Vom Entwurf ist nichts mehr zu speichern."
+      draft_gone: "Den Entwurf gibt es nicht mehr: Ein anderer Tab hat ihn inzwischen übernommen, gespeichert oder verworfen. Lade die Seite neu, damit die Karte den Stand aus Redmine zeigt."
+      draft_drop_here: "Hier verwerfen"
+      draft_keep_here: "Trotzdem hier behalten"
+      draft_elsewhere: "In einem anderen Tab dieser Karte stehen ungespeicherte Änderungen vom %{time}. Arbeite dort weiter, oder speichere sie dort zuerst."
+      draft_offer_old: "Er stammt von einer früheren Fassung der Karte. Ist sie noch in anderen Tabs offen, lade sie dort neu; speichern kann sie nicht mehr."
+      draft_offer_shared: "Einen Teil davon hat schon ein anderer Tab übernommen. Speichere dort zuerst: Dann erkennt die Karte, welche neuen Tickets es schon gibt, und legt sie nicht noch einmal an."
+      draft_known: "Die ungespeicherten Änderungen vom %{time} hat schon ein anderer Tab dieser Karte übernommen. Sie stehen dort oder sind bereits gespeichert."
+      draft_unkept: "Der Browser kann die ungespeicherten Änderungen gerade nicht als Entwurf ablegen: Sein Speicher ist voll oder gesperrt. Speichere bald – schließt du die Seite vorher, sind sie weg."
+      draft_answered_partly: "Vom letzten Speichern vor dem Neuladen: %{result} Der Rest ist nicht in Redmine angekommen."
+      draft_restore_stopped: "Das Nachfragen ist abgebrochen: Es steht noch nicht fest, was vom Entwurf in Redmine angekommen ist. Versuche es später noch einmal – oder arbeite trotzdem weiter: Dann wartet nur „Speichern“, bis das geklärt ist."
+      save_asking: "Die Karte fragt in Redmine nach, was vom letzten Speichern angekommen ist."
+      save_error_stopped: "Das Nachfragen ist abgebrochen. Es wurde nichts gesendet; deine Änderungen bleiben hier erhalten, und du kannst weiterarbeiten. Speichere später noch einmal – die Karte fragt dann zuerst nach, was angekommen ist."
+      draft_taken: "Ein anderer Tab hat die ungespeicherten Änderungen von hier übernommen. Sieh nach, ob sie dort stehen; dann verwirf sie hier und arbeite dort weiter. Behältst du sie trotzdem, stehen sie in beiden Tabs – und wer in beiden speichert, legt neue Tickets doppelt an. Bis du entschieden hast, ist das Bearbeiten hier gesperrt."
+      lost_outside_one: "Die Änderungen an %{ref} sind gespeichert. Das Ticket steht aber nicht mehr in der Karte."
+      lost_outside_many: "Die Änderungen an %{count} Tickets sind gespeichert. Die Tickets stehen aber nicht mehr in der Karte: %{refs}."
+      lost_partly_one: "Die Änderungen an einem Ticket, das nicht mehr in der Karte steht, sind nur zum Teil in Redmine: %{ref}. Was in Klammern steht, ist dort anders und entfällt."
+      lost_partly_many: "Die Änderungen an %{count} Tickets, die nicht mehr in der Karte stehen, sind nur zum Teil in Redmine: %{refs}. Was in Klammern steht, ist dort anders und entfällt."
+      lost_partly_ref: "%{ref} (%{fields})"
+      lost_turned_one: "Die Änderungen an einem Ticket, das nicht mehr in der Karte steht, sind nicht gespeichert und entfallen: %{ref}."
+      lost_turned_many: "Die Änderungen an %{count} Tickets, die nicht mehr in der Karte stehen, sind nicht gespeichert und entfallen: %{refs}."
+      lost_turned_ref: "%{ref} (%{reason})"
+      lost_turned_conflict: "jemand anders hat das Ticket inzwischen geändert"
+      lost_turned_refused: "von Redmine abgelehnt: %{reason}"
+      lost_turned_refused_plain: "von Redmine abgelehnt"
+      lost_stays_one: "Was du an %{ref} zurückgenommen hast, war schon in Redmine gespeichert. Das Ticket steht nicht mehr in der Karte – nimm es bei Bedarf dort zurück."
+      lost_stays_many: "Was du an %{count} Tickets zurückgenommen hast, war schon in Redmine gespeichert. Die Tickets stehen nicht mehr in der Karte – nimm es bei Bedarf dort zurück: %{refs}."
+      lost_lapsed_one: "Die Änderungen an %{ref} entfallen: Das Ticket steht nicht mehr in der Karte. Ob sie vorher noch in Redmine angekommen sind, ließ sich nicht klären – prüfe es bitte dort."
+      lost_lapsed_many: "Die Änderungen an %{count} Tickets entfallen, weil sie nicht mehr in der Karte stehen: %{refs}. Ob sie vorher noch in Redmine angekommen sind, ließ sich nicht klären – prüfe es bitte dort."
+      version_other: "Redmine nutzt inzwischen eine andere Fassung von attoWBS (%{server}) als diese Seite (%{page}). Lade die Seite neu; ungespeicherte Änderungen bleiben als Entwurf erhalten."
+      version_older: "Redmine nutzt eine ältere Fassung von attoWBS als diese Seite (%{page}). Lade die Seite neu; ungespeicherte Änderungen bleiben als Entwurf erhalten."
+      version_reload: "Seite neu laden"

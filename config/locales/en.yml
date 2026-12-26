@@ -1,0 +1,670 @@
+en:
+  label_atto_wbs: attoWBS
+  project_module_atto_wbs: attoWBS
+  atto_wbs_plugin_description: "Mind map of the issue hierarchy: create, re-parent, arrange, evaluate."
+  permission_view_atto_wbs: View attoWBS
+  permission_edit_atto_wbs_layout: Save arrangement
+  atto_wbs:
+    settings:
+      max_issues: Load limit (issues per map)
+      max_issues_hint: If a map has more issues, only open ones are loaded.
+      warnings: Warnings in the map
+      warnings_hint: "Warnings switched off here appear in no map."
+      warn_overdue: "Overdue (due before today and open)"
+      warn_blocked: Blocked by an open issue
+      warn_unassigned: Without assignee
+      warn_unestimated: "Without estimate (issues without subtasks)"
+      warn_stale: Unchanged for a long time
+      stale_days: "“Unchanged for a long time” after (days)"
+      stale_days_hint: "An open issue counts as unchanged for a long time when it has not been changed for more than this many days (1 to 3650)."
+    errors:
+      invalid_request: "The request is malformed or too large (at most %{max} changes, %{nodes} layout nodes and %{frames} frames per request)."
+      invalid_settle: The request is malformed.
+      save_superseded: "This save was not carried out any more: the map had already checked what became of it. Nothing of it is saved."
+      save_duplicate: "This save has already arrived and is not carried out again."
+      save_given_up: "This save was broken off before it was finished. Part of it may be saved – the current state in Redmine shows what."
+      invalid_change: The change is incomplete or malformed.
+      invalid_details: The request is malformed or names more than %{max} issues.
+      invalid_comment: The request is malformed.
+      query_not_found: "This query does not exist (any more), or you are not allowed to use it."
+      query_invalid: "The query cannot be evaluated: %{message}"
+      comment_empty: The comment is empty.
+      comment_not_allowed: You are not allowed to comment on this issue.
+      comment_uncertain: "It is not certain whether the comment was saved. Check the issue’s history before you send it again."
+      issue_gone: The issue no longer exists.
+      internal: Unexpected error while saving. See the Redmine log for details.
+      project_not_in_map: The target project is not part of this map.
+      parent_not_found: The parent task no longer exists or is not visible in this map.
+      project_mismatch: The new parent task belongs to a different project than the issue.
+      not_allowed_add: You are not allowed to add issues to this project.
+      not_allowed_edit: You are not allowed to edit this issue.
+      not_allowed_delete: You are not allowed to delete this issue.
+      not_allowed_delete_descendant: "You are not allowed to delete subtask #%{id}."
+      field_not_allowed: "“%{field}” cannot be set to this value here (permission, workflow or derived value)."
+      has_time_entries: Time is logged on this issue or its subtasks. attoWBS does not delete such issues; use Redmine itself.
+      busy: "Not saved: someone else is changing issues that Redmine needs for this, and it is taking a while. Save again in a moment."
+      hidden_descendants: Below the issue are subtasks you are not allowed to see. attoWBS does not delete them; use Redmine itself.
+      outdated_save: "This page is older than the plugin on the server. Nothing was saved. Reload the page; whatever is not saved yet will then be offered to you as a draft."
+      outdated_page: "Not deleted: the issue has moved on since this page was loaded – apparently only through you. The page is older than the plugin on the server and cannot tell the difference. Reload it; whatever is not saved yet will then be offered to you as a draft."
+      layout_not_allowed: You are not allowed to save the arrangement of this map.
+      layout_failed: "Saving failed and was taken back completely – for example because someone else is saving the same nodes or frames right now. Please save again; details are in Redmine's log."
+    js:
+      loading: Loading map …
+      map_label: Mind map of the issue hierarchy
+      toolbar: Map tools
+      fit: Fit
+      fit_hint: Show the whole map
+      zoom: Zoom
+      zoom_in: Zoom in
+      zoom_out: Zoom out
+      show_closed: Show closed
+      color_by: Colour by
+      color_by_hint: The field that determines the colour of the issues
+      density: Cards
+      density_hint: How much each card shows
+      density_compact: Compact
+      density_standard: Standard
+      density_detailed: Detailed
+      group_by: View
+      group_by_hint: "Show the issues in their hierarchy – or the same issues grouped by a field"
+      group_by_none: Hierarchy
+      group_by_fixed_version_id: by version
+      group_by_assigned_to_id: by assignee
+      group_by_status_id: by status
+      group_by_tracker_id: by tracker
+      group_by_priority_id: by priority
+      legend: Legend
+      legend_none: none
+      legend_show: Expand legend
+      legend_hide: Collapse legend
+      legend_entry_hint: "Click to highlight these issues. Drag onto an issue to set the value."
+      menu: Menu
+      menu_loading: "Loading …"
+      menu_failed: The values could not be loaded.
+      menu_empty: No values to choose from
+      menu_many: "%{count} issues"
+      menu_new_issue: New issue in the project
+      menu_open: Open in Redmine
+      menu_detach: Detach from parent
+      key_tab: Tab
+      key_enter: Enter
+      key_delete: Del
+      key_shift_f: Shift+F
+      key_space: Space
+      help_hint: "Keyboard shortcuts and mouse gestures (?)"
+      changes_pick_hint: Shows the issue in the map
+      details: Details
+      details_hint: "Show or hide the details of the selection on the right (I)"
+      panel_none: "Select an issue to see and change its details."
+      panel_new: New issue
+      panel_tickets_none: No issues in the map
+      panel_tickets_one: "%{count} issue"
+      panel_tickets_many: "%{count} issues"
+      panel_many_hint: What you choose here applies to all selected issues.
+      panel_too_many: "The sidebar shows no fields for more than 100 issues. Set values with the context menu or the legend."
+      panel_mixed: (various)
+      panel_changed: "Changed, not saved yet"
+      panel_removed: Marked for deletion
+      panel_failed: The details for this selection could not be loaded.
+      panel_failed_auth: "You are no longer logged in. Log in in another tab, then try again."
+      panel_retry: Try again
+      panel_gone: "This issue no longer exists in Redmine, or you are not allowed to see it."
+      panel_edit: Edit
+      panel_apply: Apply
+      panel_no_description: No description
+      panel_description_raw: "Not saved yet – the text is formatted after saving."
+      panel_history: History
+      panel_history_empty: No entries yet
+      panel_history_more_one: 1 older entry in Redmine
+      panel_history_more: "%{count} older entries in Redmine"
+      panel_someone: Unknown
+      panel_comment: Comment
+      panel_comment_hint: "Saved immediately, independent of “Save”"
+      panel_comment_save: Save comment
+      comment_error_auth: "You are no longer logged in. Log in in another tab and try again."
+      comment_error_forbidden: You are not allowed to comment on this issue.
+      comment_error_gone: The issue no longer exists.
+      comment_error_network: "The comment could not be saved. Please try again."
+      comment_error_open: "It is not certain whether the comment was saved. Check the issue’s history before you send it again."
+      selected_count: "%{count} selected"
+      drop_child_many: "%{count} issues become subtasks of “%{target}”"
+      drop_top_many: "%{count} issues become top-level issues in “%{target}”"
+      drop_insert_many: "Insert %{count} issues here"
+      drop_switch_many: "%{text} – they move to project “%{project}”"
+      switch_count_one: "1 issue moves to project “%{to}”."
+      switch_count: "%{count} issues move to project “%{to}”."
+      sum:
+        title: Branch totals
+        estimated: Estimated
+        spent: Spent
+        done: Progress
+        period: Period
+        tickets: Issues
+        open_of: "%{open} of %{total} open"
+        from: "from %{date}"
+        until: "until %{date}"
+        range: "%{from} – %{to}"
+        group_title: "Group totals"
+      warn:
+        title: Warnings
+        legend_hint: Click to highlight the issues with this warning.
+        overdue: "Overdue since %{date}"
+        blocked: "Blocked by %{ids}"
+        unassigned: Not assigned to anyone
+        unestimated: No estimate
+        stale: "Unchanged for %{days} days"
+        count_one: 1 warning
+        count: "%{count} warnings"
+        below_one: 1 issue with a warning in this branch
+        below: "%{count} issues with a warning in this branch"
+        short:
+          overdue: Overdue
+          blocked: Blocked
+          unassigned: Unassigned
+          unestimated: No estimate
+          stale: Unchanged for long
+      focus:
+        set: Show this branch only
+        leave: Whole map
+        leave_menu: Show the whole map
+        leave_hint: "Shows the whole map again (Shift+F)"
+        path_label: Path to the branch shown
+        path_title: "Branch shown:"
+        gone_up: The chosen branch is not visible (any more). The map shows the next branch above it.
+        gone_all: The chosen branch is not visible (any more). The map shows everything again.
+      minimap:
+        button: Overview
+        hint: "Show or hide the overview window at the bottom right (M)"
+      find:
+        label: Search the map
+        placeholder: "Search …"
+        hint: "Search by subject or number (Ctrl+F). Enter jumps to the next match, Shift+Enter to the previous one."
+        next: Next match
+        prev: Previous match
+      filter:
+        button: Filter
+        button_count: "Filter (%{count})"
+        hint: "Filter issues by status, person, tracker, version, priority or a saved query"
+        title: Filter
+        status: Status
+        assignee: Assignee
+        tracker: Tracker
+        version: Target version
+        priority: Priority
+        query: Query
+        any: all
+        open: open
+        closed: closed
+        me: me
+        nobody: nobody
+        no_version: no version
+        no_query: none
+        problems: Only issues with a warning
+        mode: What does not match
+        mode_highlight: is dimmed
+        mode_only: is hidden
+        info: "%{shown} of %{total} issues"
+        reset: Reset
+        reapply: Apply again
+        reapply_hint: Hides what no longer matches after your changes and evaluates the query again
+        stale: Some of the issues shown do not match the filter (any more).
+        shows_closed: Closed issues are now shown.
+        query_loading: "Loading the query …"
+        query_failed: The query could not be evaluated.
+        query_gone: "The query no longer exists, or you are not allowed to see it."
+        closed_hidden: "The filter looks for closed issues, but they are hidden."
+        closed_unloaded: "The filter looks for closed issues. This map has not loaded them because it is too large."
+      cut:
+        cut: Cut
+        paste: Paste here
+        cancel: Clear
+        pending_one: "“%{subject}” is marked for moving. Select the target and press %{key}+V – or choose “Paste here” from the context menu."
+        pending_many: "%{count} issues are marked for moving. Select the target and press %{key}+V – or choose “Paste here” from the context menu."
+        nothing: Nothing is marked for moving.
+        no_target: Select the issue or project to paste under.
+      help:
+        title: Using the map
+        keyboard: Keyboard
+        mouse_title: Mouse
+        close: Close
+        key_names:
+          ctrl: Ctrl
+          shift: Shift
+          delete: Del
+          space: Space
+        keys:
+          arrows: Move to the neighbouring node
+          extend: Add the neighbour to the selection
+          all: Select all shown issues
+          child: Add a subtask
+          sibling: Add a sibling
+          rename: Rename
+          remove: Mark for deletion
+          cut: Mark for moving
+          paste: Move the marked issues under the selected node
+          toggle: Collapse or expand the branch
+          undo: Undo
+          redo: Redo
+          save: Save
+          zoom: Zoom in and out
+          fit: Fit the whole map
+          menu: Open the context menu
+          find: Search the map
+          focus: Show only the branch of the selected node
+          unfocus: Show the whole map again
+          details: Show or hide the details
+          minimap: Show or hide the overview window
+          help: This help
+          escape: "End the search, then clear the highlight, then the selection"
+        mouse:
+          select: Click selects a node, a click on empty space clears the selection.
+          multi: "Ctrl+click adds an issue to the selection or removes it, Shift+click adds it."
+          rename: Click the subject of a selected issue to rename it.
+          focus: "Double-click a node with children to show only its branch; double-click its centre to show everything again."
+          move: "Drag an issue onto another one: it becomes its subtask."
+          insert: "Drag between siblings: it is inserted there."
+          free: "Drag to empty space – or anywhere while holding Alt: the node is placed freely and its branch moves along."
+          value: "Drag an issue onto a legend entry (or the other way round): it gets this value."
+          regroup: "View “by …”: drag an issue into another group to set that value. Hierarchy and arrangement do not change there."
+          menu: Right-click opens the context menu.
+          frame: "“Frame” in the context menu puts a labelled frame around a branch or around the selection. Double-click the label to change it, right-click it to change the colour or remove the frame."
+          decor: "In the context menu: “Branch colour” tints the lines of a branch, “Icons” puts up to three marks on a node. Both belong to the shared arrangement."
+          pan: Drag on empty space to move the view.
+          zoom: "Mouse wheel or two fingers: zoom in and out."
+          export: "“Export” in the toolbar: the map as PNG, as SVG, or as PDF via the print dialog – optionally with title, date and legend."
+          present: "“Presentation” in the toolbar: the map in full screen, branch by branch. Continue with → or a click, end with Esc."
+      decor:
+        color: Branch colour
+        no_color: none
+        color_grouped: "Branch colours tint the lines of the hierarchy. Switch back to “Hierarchy” for that."
+        icons: Icons
+        icons_clear: Remove all icons
+        no_icons: There is no icon here.
+        colors:
+          red: Red
+          orange: Orange
+          yellow: Yellow
+          green: Green
+          teal: Teal
+          blue: Blue
+          violet: Violet
+          pink: Pink
+          grey: Grey
+        icon_names:
+          flag: Flag
+          star: Star
+          question: Question
+          attention: Attention
+          check: Check mark
+          clock: Clock
+          idea: Idea
+          risk: Risk
+          lock: Lock
+          pin: Pin
+        color_named: "Branch colour %{color}"
+      frame:
+        title: Frame
+        new_branch: Frame around this branch
+        new_selection: Frame around the selection
+        unnamed: Frame without a label
+        rename: Label
+        color: Colour
+        remove: Remove frame
+        label: Label of the frame
+        member_of: "Frame: %{names}"
+      export:
+        button: Export
+        hint: Save the map as an image, as SVG or as PDF
+        title: Export map
+        format: Format
+        format_png: PNG (image)
+        format_svg: SVG (vector graphic)
+        format_pdf: PDF or print
+        area: Area
+        area_all: Whole map
+        area_view: Current view
+        scale: Resolution
+        scale_1: single
+        scale_2: double
+        scale_3: triple
+        paper: Paper
+        paper_a4: A4
+        paper_a3: A3
+        paper_letter: Letter
+        orientation_landscape: Landscape
+        orientation_portrait: Portrait
+        extras: Include
+        with_title: Title
+        with_date: Date
+        with_legend: Legend
+        pdf_hint: "The browser’s print dialog opens. For a PDF file, choose “Save as PDF” there."
+        confirm: Export
+        print: "Print …"
+        reduced: "The map is very large: the image was created at a lower resolution (%{percent} % instead of %{wanted} %)."
+        failed: The export did not succeed.
+        working: "Creating the image …"
+        reduced_small: "The map is very large: the image was created at a lower resolution (%{percent} % instead of %{wanted} %) and may look blurred. SVG and PDF stay sharp at any size."
+        which: "%{type} from %{time} (%{area})"
+        which_scaled: "%{type} from %{time} (%{area}, %{scale})"
+        result: "%{which} – %{text}"
+      present:
+        button: Presentation
+        hint: Show the map in full screen, step by step
+        title: Presentation
+        depth: Steps
+        depth_1: The whole map, then each main branch
+        depth_2: "Plus the branches of the second level"
+        depth_3: "Plus the branches of the second and third level"
+        keys: "Continue with →, space or a click, go back with ←, end with Esc. The map is shown as it is currently expanded; nothing can be changed meanwhile."
+        start: Start
+        prev: Back
+        next: Next
+        close: End presentation
+        step: "Step %{index} of %{total}"
+        gone: "The presentation was ended: the map no longer shows everything that was to be presented."
+      drop_value: "Sets %{field} to “%{value}”"
+      drop_value_many: "Sets %{field} to “%{value}” for %{count} issues"
+      drop_clear: "Clears %{field}"
+      drop_clear_many: "Clears %{field} for %{count} issues"
+      expand: Expand branch
+      collapse: Collapse branch
+      empty: This project has no issues yet.
+      all_closed: All issues are closed. "Show closed" brings them back.
+      filter_empty: No issue matches the filter right now.
+      closed_excluded: "This map is very large. Only open issues were loaded. Closed issues are missing and do not count in the totals."
+      truncated: "This map is too large. Only the first %{count} open issues were loaded. Everything else is missing and does not count in the totals."
+      show_closed_unavailable: Closed issues are not loaded in this map.
+      ext_parent:
+        outside: "Parent issue #%{id} is outside this map."
+        omitted_closed: "Parent issue #%{id} is closed and therefore not loaded: the map is very large."
+        omitted_cut: "Parent issue #%{id} is not loaded: the map is too large."
+      error_auth: You are no longer signed in. Please reload the page and sign in.
+      error_forbidden: You are not allowed to view this map.
+      error_server: The map could not be loaded. Please reload the page.
+      error_network: No connection to the server. Please check the network and reload the page.
+      empty_editable: This project has no issues yet. Use "Subtask" to create the first one.
+      undo: Undo
+      redo: Redo
+      undo_hint: Undo the last step (Ctrl+Z)
+      redo_hint: Redo the undone step (Ctrl+Y)
+      add_child: Subtask
+      add_child_hint: Add a subtask to the selected issue (Tab)
+      add_sibling: Sibling
+      add_sibling_hint: Add an issue next to the selected one (Enter)
+      rename: Rename
+      rename_hint: Change the subject (F2)
+      remove: Delete
+      remove_hint: Mark for deletion (Del)
+      restore: Restore
+      restore_hint: Undo the deletion
+      subject_label: Subject
+      save: Save
+      save_count: "Save (%{count})"
+      save_hint: Write all changes to Redmine (Ctrl+S)
+      changes: Changes
+      changes_hint: Show unsaved changes
+      changes_title: Unsaved changes
+      changes_empty: No unsaved changes.
+      changes_close: Close list
+      discard: Discard
+      discard_hint: Take this change back
+      resolve_mine: Use my value
+      resolve_theirs: Keep their version
+      resolve_delete: Delete anyway
+      resolve_keep: Keep issue
+      saving: Saving …
+      saving_progress: "Saving … %{done} of %{total}"
+      saved_one: 1 change saved.
+      saved_many: "%{count} changes saved."
+      saved_partly: "%{saved} saved, %{failed} not saved. The list of changes gives the reasons."
+      saved_partly_plain: "%{saved} saved, %{failed} not saved."
+      saved_gone_one: 1 issue no longer existed.
+      saved_gone_many: "%{count} issues no longer existed."
+      saved_layout: Arrangement saved.
+      saved_layout_partly_one: "Arrangement saved, except for 1 node: it no longer exists, or you can no longer see it."
+      saved_layout_partly_many: "Arrangement saved, except for %{count} nodes: they no longer exist, or you can no longer see them."
+      saved_layout_invalid_one: "Arrangement saved, except for 1 node: its position is too far away, or its values are invalid."
+      saved_layout_invalid_many: "Arrangement saved, except for %{count} nodes: their position is too far away, or their values are invalid."
+      save_layout_rejected: "The arrangement was not saved: %{message}"
+      save_layout_failed: "The arrangement was not saved (%{reason}). It is kept here; save again later."
+      save_layout_unsettled: "The connection to the server was lost while saving the arrangement. It is kept here; the next save first checks what of it has already arrived."
+      save_layout_settled: "The connection to the server was lost while saving the arrangement. The map has checked: whatever of it is not yet in Redmine is kept here – save again."
+      layout_reason_auth: you are no longer signed in
+      layout_reason_forbidden: no permission
+      layout_reason_taken: another tab has taken it over
+      layout_reason_network: the server could not be reached
+      save_error_auth: Cannot save – you are no longer signed in. Your changes are kept here; sign in in a second tab, then save again here.
+      save_error_forbidden: Cannot save – you are not allowed to change anything in this map. Your changes are kept here.
+      save_error_invalid: "Cannot save – Redmine rejected the request: %{message}"
+      save_error_unsettled: Saving failed – the connection to the server was lost. Your changes are kept here; the next save first checks what has already arrived.
+      save_error_settled: The connection to the server was lost while saving. The map now shows the state in Redmine; whatever is not saved yet is in the list of changes.
+      save_error_offline: Cannot save – the server cannot be reached right now. Nothing was sent; your changes are kept here.
+      save_error_gone: Cannot save – the project of this map no longer exists in Redmine. Nothing was saved.
+      draft_offer: "There are unsaved changes from %{time}. Restore them? Editing is locked until you have decided."
+      draft_restore: Restore
+      draft_discard: Discard
+      draft_stale: Nothing of the draft applies any more – Redmine already has it all.
+      draft_stale_noted: "Nothing of the draft is left to restore – but not everything in Redmine is as the draft intended (see the note)."
+      draft_in_doubt: "Before the reload, the outcome of a save remained open. Whether changes to the description or further fields reached Redmine could not be checked just now. Until then the map counts as unsaved; “Save” checks first."
+      change_new_under: "New: %{subject} under %{target}"
+      change_new_project: "New: %{subject} in project %{project}"
+      change_field: "%{ref} %{field}: %{from} → %{to}"
+      change_parent: "%{ref} now under %{target}"
+      change_top: "%{ref} now a top-level issue in %{project}"
+      change_detach: "%{ref} is detached from parent %{parent} and becomes a top-level issue in %{project}"
+      change_project: "%{ref} moves to project %{project}"
+      change_project_one: "%{ref} moves to project %{project} with 1 subtask"
+      change_project_many: "%{ref} moves to project %{project} with %{count} subtasks"
+      change_delete: "Deletes %{ref}"
+      change_delete_one: "Deletes %{ref} and 1 subtask"
+      change_delete_many: "Deletes %{ref} and %{count} subtasks"
+      value_empty: (empty)
+      value_yes: "Yes"
+      value_no: "No"
+      quoted: "“%{text}”"
+      new_mark: "%{text} (new)"
+      held_conflict: Changed in Redmine in the meantime
+      held_conflict_field: "%{field} – your value: %{mine} · in Redmine: %{theirs}"
+      held_conflict_field_by: "%{field} – your value: %{mine} · in Redmine: %{theirs} (%{by}, %{at})"
+      held_changed: The issue has been changed since the map was loaded.
+      held_descendants: The issue has received more subtasks in the meantime.
+      held_descendant_changed: "Subtasks have been changed since loading: %{refs}."
+      held_rejected: Rejected by Redmine
+      held_skipped: Held back
+      held_parent_failed: The parent issue could not be saved.
+      held_more: "Deleting would now also take what did not belong to it before: %{refs}."
+      held_unloaded: "Below it are also issues this map does not load (closed ones, for example, when it would otherwise be too large): %{refs}. “Delete anyway” deletes them too."
+      held_gone: "No longer below it and not deleted here: %{refs}."
+      held_goes_with: "Deleted together with %{refs}. It says there why that has not worked yet."
+      held_child_stays: "Something below it still has to move away first: %{refs}. Nothing is deleted while that move is open."
+      fields:
+        subject: Subject
+        description: Description
+        tracker_id: Tracker
+        status_id: Status
+        priority_id: Priority
+        assigned_to_id: Assignee
+        fixed_version_id: Target version
+        start_date: Start date
+        due_date: Due date
+        estimated_hours: Estimated time
+        done_ratio: "% done"
+        parent_id: Parent issue
+        project_id: Project
+      cancel: Cancel
+      drop_child: "Becomes a subtask of “%{target}”"
+      drop_top: "Becomes a top-level issue in “%{target}”"
+      drop_switch: "%{text} – moves to project “%{project}”"
+      drop_free: Place freely
+      drop_insert: Insert here
+      drop_insert_under: "%{text}, inserted here"
+      drop_project_fixed: Projects can be arranged but not moved to another parent.
+      free_mark: Placed freely
+      layout_not_saved: You are not allowed to save the arrangement. What you move or decorate only lasts until the page is reloaded.
+      layout_too_far: A node cannot be placed any farther away. It now sits as far from its parent as possible.
+      reset_position: Reset position
+      reset_position_hint: Put the selected node back in line with its siblings
+      reset_layout: Rearrange
+      reset_layout_hint: Let the whole map arrange itself again
+      reset_layout_title: Rearrange the map?
+      reset_layout_text: "All nodes return to their automatically calculated place: free positions, fixed sides and orders are dropped."
+      reset_layout_keeps: Branch colours, icons and frames stay.
+      reset_layout_shared: After saving, this applies to everyone who opens this map.
+      reset_layout_private: This applies only to you and only until the page is reloaded.
+      change_layout_one: "Arrangement: 1 node changed"
+      change_layout_many: "Arrangement: %{count} nodes changed"
+      change_frames_one: "Arrangement: 1 frame changed"
+      change_frames_many: "Arrangement: %{count} frames changed"
+      switch_title: Move to another project?
+      switch_one: "“%{subject}” moves from project “%{from}” to project “%{to}”."
+      switch_with_one: "“%{subject}” and 1 subtask move from project “%{from}” to project “%{to}”."
+      switch_many: "“%{subject}” and %{count} subtasks move from project “%{from}” to project “%{to}”."
+      switch_effects: "Redmine adjusts the issues when you save:"
+      switch_version: Target version and category are cleared if the target project does not have them.
+      switch_tracker: The tracker is replaced if the target project does not use it.
+      switch_relations: Relations to other issues are removed unless Redmine allows cross-project relations.
+      switch_time: Logged time moves to the new project.
+      switch_when: Until you save, the move can be undone.
+      switch_confirm: Move
+      rules:
+        no_selection: Select an issue first.
+        removed: Issues marked for deletion cannot be edited.
+        closed: This project is closed.
+        no_add: You are not allowed to add issues in this project.
+        no_subtasks: You are not allowed to manage subtasks in this project.
+        is_project: Projects cannot be edited in the map.
+        no_edit: You are not allowed to edit this issue.
+        no_delete: You are not allowed to delete this issue.
+        no_delete_below: You are not allowed to delete all subtasks of this issue.
+        self: An issue cannot be its own parent.
+        own_descendant: An issue cannot be placed under one of its own subtasks.
+        same_parent: The issue is already there.
+        no_add_target: You are not allowed to add issues in the target project.
+        discard_blocked: This change cannot be discarded on its own because the issue would end up under one of its own subtasks.
+        not_deleted: This issue is not marked for deletion.
+        nothing_to_undo: There is nothing to undo.
+        nothing_to_redo: There is nothing to redo.
+        nothing_to_save: There is nothing to save.
+        is_root: The centre of the map stays where it is.
+        not_free: The node is not placed freely.
+        nothing_arranged: Nothing in this map has been arranged by hand.
+        only_conflicts: Resolve the conflicts in the list of changes first.
+        draft_pending: First decide above whether the unsaved changes should be restored.
+        draft_taken: "Another tab has taken over these changes. First decide above what happens to them here."
+        busy: The map is saving.
+        details_pending: The details of this issue are still loading.
+        nothing_selected: Select an issue first.
+        many_selected: This works with a single issue only.
+        focus_root: "The centre of the branch shown cannot get a sibling here – it would lie outside. Show the whole map for that (Shift+F)."
+        grouped: "Hierarchy and arrangement cannot be changed in a grouped view. Switch back to “Hierarchy” for that."
+        icons_full: A node carries at most three icons.
+        field_readonly: You are not allowed to change this field on this issue.
+        field_derived: Redmine calculates this value from the subtasks or the status.
+        field_hidden: This field is disabled for the issue's tracker.
+        field_missing: This issue does not have this field.
+        field_required: This field cannot be empty.
+        value_not_allowed: This value is not allowed for all selected issues.
+        value_not_allowed_one: This value is not allowed for this issue.
+        same_value: The issue already has this value.
+        same_value_many: All selected issues already have this value.
+        no_outside_parent: The issue has no parent outside the map.
+        not_saved_yet: The issue has not been saved yet.
+        not_a_choice: This field has no list of values.
+        bad_date: "Please enter a date as YYYY-MM-DD."
+        bad_hours: "Please enter hours as a number, for example 2.5 or 1:30."
+        bad_percent: Please enter a whole number from 0 to 100.
+        bad_int: Please enter a whole number.
+        bad_float: Please enter a number.
+        bad_value: This value does not fit the field.
+        details_gone: "This issue no longer exists in Redmine, or you are not allowed to see it."
+      lost_move_one: "The move of %{ref} was dropped: its target is no longer in the map."
+      lost_move_many: "%{count} moves were dropped because their target is no longer in the map: %{refs}."
+      lost_refused_one: "The move of %{ref} was dropped – Redmine rejected it: %{reason}."
+      lost_refused_many: "%{count} moves were dropped because Redmine rejected them: %{refs}."
+      lost_refused_ref: "%{ref} (%{reason})"
+      lost_created_one: "The parent of the new issue %{ref} is no longer in the map. The issue now hangs at the centre of the map."
+      lost_created_many: "%{count} new issues lost their parent and now hang at the centre of the map: %{refs}."
+      lost_deleted_one: "Deleting %{ref} had already reached Redmine and cannot be taken back."
+      lost_deleted_many: "%{count} issues had already been deleted in Redmine; this cannot be taken back: %{refs}."
+      lost_stuck_one: "The move of %{ref} had already reached Redmine and cannot be taken back here: its former parent is not in the map. Move the issue back in Redmine if needed, provided its former parent still exists."
+      lost_stuck_many: "%{count} moves had already reached Redmine and cannot be taken back here because their former parent is not in the map: %{refs}. Move the issues back in Redmine if needed, provided their former parents still exist."
+      lost_stuck_ref: "%{ref} (formerly under %{parent})"
+      lost_appeared_one: "The new issue %{ref} had already been created in Redmine before you removed it. It is now in the map and selected; if you do not want it, delete it there, provided you are allowed to."
+      lost_appeared_many: "%{count} new issues had already been created in Redmine before you removed them: %{refs}. They are now in the map; if you do not want them, delete them there, provided you are allowed to."
+      lost_dropped_one: "The changes to %{ref} are dropped and are not in Redmine either: the issue is no longer in the map."
+      lost_dropped_many: "The changes to %{count} issues that are no longer in the map are dropped and are not in Redmine either: %{refs}."
+      lost_hidden_one: "The changes to %{ref} are saved. The issue is now closed and therefore no longer in the map: the map is so large that it does not load closed issues."
+      lost_hidden_many: "The changes to %{count} issues are saved. The issues are now closed and therefore no longer in the map, which is so large that it does not load closed issues: %{refs}."
+      list_more: "%{list} and %{count} more"
+      save_settled: "Checked: everything was already in Redmine."
+      save_settled_noted: "Checked: there is nothing left to save – but not everything in Redmine is as the map last showed it (see the note)."
+      save_looked: "Checked: not everything is in Redmine. The list of changes shows what is still open."
+      saved_frames_partly_one: "1 frame was not saved: it or its issues no longer exist, or you can no longer see them."
+      saved_frames_partly_many: "%{count} frames were not saved: they or their issues no longer exist, or you can no longer see them."
+      saved_frames_invalid_one: "1 frame was not saved: its values are invalid."
+      saved_frames_invalid_many: "%{count} frames were not saved: their values are invalid."
+      saved_frames_full_one: "1 frame was not saved: a frame holds at most 500 nodes."
+      saved_frames_full_many: "%{count} frames were not saved: a frame holds at most 500 nodes."
+      panel_gone_all: "The selected issues no longer exist in Redmine, or you are not allowed to see them."
+      panel_many_gone_one: "1 of the selected issues no longer exists in Redmine, or you are not allowed to see it. The fields apply to the others."
+      panel_many_gone_many: "%{count} of the selected issues no longer exist in Redmine, or you are not allowed to see them. The fields apply to the others."
+      panel_locked_some: "%{fields}: %{reason}"
+      comment_lost: "Comment on %{ticket}: %{reason}"
+      comment_lost_show: "Show issue"
+      tab_out: "Press Esc, then Tab to leave the map."
+      draft_in_doubt_auth: "Before the reload, the outcome of a save remained open. Whether changes to the description or further fields reached Redmine could not be checked: you are no longer signed in. Until then the map counts as unsaved; sign in in a second tab – “Save” then checks first."
+      lost_vanished_one: "The change to %{ref} that you took back may already have reached Redmine. The issue is no longer in the map – please check it in Redmine."
+      lost_vanished_many: "Changes to %{count} issues that you took back may already have reached Redmine; the issues are no longer in the map: %{refs}. Please check them in Redmine."
+      lost_unknown_one: "For %{ref} it could not be checked whether the change to the description or further fields that you took back has reached Redmine. Please check the issue in Redmine."
+      lost_unknown_many: "For %{count} issues it could not be checked whether changes to the description or further fields that you took back have reached Redmine: %{refs}. Please check them in Redmine."
+      save_settled_unsure: "Checked: there is nothing left to save – but it could not be established for every issue whether Redmine has it as the map last showed it (see the note)."
+      draft_stale_unsure: "Nothing of the draft is left to restore – but it could not be established for every issue whether Redmine has it as the draft intended (see the note)."
+      draft_offer_in_doubt: "There are unsaved changes from %{time}. The reply to the last save was lost – it is open what of it has reached Redmine; restoring makes the map check. Restore them? Editing is locked until you have decided."
+      save_error_busy: "Redmine is still working on the last save. Nothing was sent; your changes are kept here. Save again later – the map will then ask first what has arrived."
+      save_error_unsettled_busy: "The connection to the server was lost while saving, but Redmine is still working on it. Your changes are kept here and you can carry on working. Save again later – the map will then ask first what has arrived."
+      draft_restore_busy: "Redmine is still working on the last save, so it is not yet known what of the draft has arrived. Try again later – or carry on working anyway: then only “Save” waits until that is settled."
+      draft_restore_failed: "The draft could not be restored just now: the last save left open what has arrived, and the check with Redmine failed. Please try again – or carry on working anyway: then only “Save” waits until that is settled."
+      draft_restore_auth: "The draft could not be restored: the last save left open what has arrived, and you are no longer signed in to check. Sign in in a second tab and try again – or carry on working anyway: then only “Save” waits until that is settled."
+      save_error_settled_none: "The connection to the server was lost while saving. The map has checked and now shows the state in Redmine; there is nothing left to save."
+      save_error_void: "Saving failed – the second attempt did not reach Redmine either. What is in the list of changes is not saved; save it again."
+      save_error_superseded: "Not saved – another tab has taken over these changes. Carry on there."
+      save_error_taken: "Not sent – another tab has taken over these changes. Carry on there."
+      save_settled_void: "Checked: what the last save left open is not saved, and there is nothing left to save."
+      save_waiting: "Redmine is still working on the last save. The map is waiting and keeps asking by itself, for two minutes at most."
+      save_waiting_stop: "Stop waiting"
+      draft_restore_open: "Carry on anyway"
+      draft_open: "The draft is back. It is not yet known what of the last save has arrived in Redmine; until then a new issue may appear twice in the map. “Save” asks first – nothing is sent twice."
+      draft_answered: "From the last save before reloading: %{result}"
+      draft_void: "The last save before reloading did not reach Redmine: none of it is saved."
+      draft_nothing_left: "There is nothing left of the draft to save."
+      draft_gone: "The draft no longer exists: another tab has taken it over, saved or discarded it in the meantime. Reload the page so that the map shows the state in Redmine."
+      draft_drop_here: "Discard here"
+      draft_keep_here: "Keep them here anyway"
+      draft_elsewhere: "There are unsaved changes from %{time} in another tab of this map. Carry on there, or save them there first."
+      draft_offer_old: "It comes from an earlier version of the map. If the map is still open in other tabs, reload it there; it can no longer save."
+      draft_offer_shared: "Another tab has already taken over part of it. Save there first: the map then recognizes which new issues already exist and does not create them again."
+      draft_known: "Another tab of this map has already taken over the unsaved changes from %{time}. They are there, or already saved."
+      draft_unkept: "The browser cannot keep the unsaved changes as a draft at the moment: its storage is full or blocked. Save soon – if you close the page first, they are gone."
+      draft_answered_partly: "From the last save before reloading: %{result} The rest has not reached Redmine."
+      draft_restore_stopped: "Asking was stopped: it is not yet known what of the draft has reached Redmine. Try again later – or carry on working anyway: then only “Save” waits until that is settled."
+      save_asking: "The map is asking Redmine what has arrived with the last save."
+      save_error_stopped: "Asking was stopped. Nothing was sent; your changes are kept here and you can carry on working. Save again later – the map will then ask first what has arrived."
+      draft_taken: "Another tab has taken over the unsaved changes from here. Check that they are there; then discard them here and carry on there. If you keep them anyway, they are in both tabs – and saving in both creates new issues twice. Editing is locked here until you have decided."
+      lost_outside_one: "The changes to %{ref} are saved. However, the issue is no longer in the map."
+      lost_outside_many: "The changes to %{count} issues are saved. However, the issues are no longer in the map: %{refs}."
+      lost_partly_one: "The changes to an issue that is no longer in the map are only partly in Redmine: %{ref}. What is in brackets is different there and is dropped."
+      lost_partly_many: "The changes to %{count} issues that are no longer in the map are only partly in Redmine: %{refs}. What is in brackets is different there and is dropped."
+      lost_partly_ref: "%{ref} (%{fields})"
+      lost_turned_one: "The changes to an issue that is no longer in the map are not saved and are dropped: %{ref}."
+      lost_turned_many: "The changes to %{count} issues that are no longer in the map are not saved and are dropped: %{refs}."
+      lost_turned_ref: "%{ref} (%{reason})"
+      lost_turned_conflict: "someone else has changed the issue in the meantime"
+      lost_turned_refused: "rejected by Redmine: %{reason}"
+      lost_turned_refused_plain: "rejected by Redmine"
+      lost_stays_one: "What you took back on %{ref} had already been saved in Redmine. The issue is no longer in the map – take it back there if necessary."
+      lost_stays_many: "What you took back on %{count} issues had already been saved in Redmine. The issues are no longer in the map – take it back there if necessary: %{refs}."
+      lost_lapsed_one: "The changes to %{ref} are dropped: the issue is no longer in the map. Whether they still reached Redmine could not be determined – please check there."
+      lost_lapsed_many: "The changes to %{count} issues are dropped because the issues are no longer in the map: %{refs}. Whether they still reached Redmine could not be determined – please check there."
+      version_other: "Redmine now uses a different version of attoWBS (%{server}) than this page (%{page}). Reload the page; unsaved changes are kept as a draft."
+      version_older: "Redmine uses an older version of attoWBS than this page (%{page}). Reload the page; unsaved changes are kept as a draft."
+      version_reload: "Reload page"

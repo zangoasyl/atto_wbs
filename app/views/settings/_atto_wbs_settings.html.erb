@@ -1,0 +1,22 @@
+<p>
+  <%= label_tag 'settings_max_issues', l('atto_wbs.settings.max_issues') %>
+  <%= number_field_tag 'settings[max_issues]', settings['max_issues'], min: 1, step: 1, size: 6 %>
+  <em class="info"><%= l('atto_wbs.settings.max_issues_hint') %></em>
+</p>
+<p>
+  <label><%= l('atto_wbs.settings.warnings') %></label>
+  <% AttoWbs::WarningRules::RULES.each do |rule| %>
+    <%= hidden_field_tag "settings[warn_#{rule}]", '0', id: nil %>
+    <label class="inline">
+      <%= check_box_tag "settings[warn_#{rule}]", '1', settings["warn_#{rule}"].to_s != '0', id: "settings_warn_#{rule}" %>
+      <%= l("atto_wbs.settings.warn_#{rule}") %>
+    </label><br>
+  <% end %>
+  <em class="info"><%= l('atto_wbs.settings.warnings_hint') %></em>
+</p>
+<p>
+  <%= label_tag 'settings_stale_days', l('atto_wbs.settings.stale_days') %>
+  <%= number_field_tag 'settings[stale_days]', AttoWbs::WarningRules.stale_days(settings['stale_days']),
+                       min: 1, max: AttoWbs::WarningRules::MAX_STALE_DAYS, step: 1, size: 6 %>
+  <em class="info"><%= l('atto_wbs.settings.stale_days_hint') %></em>
+</p>

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Führt bin/rails im laufenden Entwicklungs-Redmine aus: dev/rails console
+set -euo pipefail
+cd "$(dirname "$0")"
+exec docker compose exec -u redmine redmine bin/rails "$@"

@@ -1,0 +1,20 @@
+{
+  "name": "atto-wbs-dev",
+  "private": true,
+  "type": "module",
+  "description": "Entwicklungswerkzeuge für attoWBS: Tests und Bündeln der Skripte. Für den Betrieb des Plugins nicht nötig.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "node frontend/build.mjs",
+    "lint": "eslint --max-warnings 0 frontend/src frontend/test e2e \"frontend/*.mjs\" \"dev/*.mjs\" eslint.config.js",
+    "test": "node --test \"frontend/test/*.test.js\" && npm run lint && node frontend/check-bundle.mjs",
+    "e2e": "playwright test -c e2e/playwright.config.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "espree": "^11.2.0"
+  }
+}

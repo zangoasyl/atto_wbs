@@ -1,0 +1,62 @@
+# Wegwerf-System für dev/prod-check: Redmine 7.0.4 aus dem offiziellen Image im
+# Produktionsmodus unter dem Unterpfad /redmine, wahlweise auf PostgreSQL oder MariaDB.
+# Das Plugin wird nicht eingebunden, sondern wie in der Anleitung installiert.
+name: attowbs-prod
+x-redmine: &redmine
+  image: redmine:7.0.4
+  ports:
+    - "127.0.0.1:3779:3000"
+  volumes:
+    - ./prod-config.ru:/usr/src/redmine/config.ru:ro
+services:
+  redmine-pg:
+    <<: *redmine
+    profiles: ["pg"]
+    depends_on:
+      pg:
+        condition: service_healthy
+    environment:
+      REDMINE_DB_POSTGRES: pg
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: redmine
+      REDMINE_DB_DATABASE: redmine
+      RAILS_RELATIVE_URL_ROOT: /redmine
+      SECRET_KEY_BASE: attowbs-prod-check-nur-lokal-0123456789abcdef0123456789abcdef0123456789abcdef
+  redmine-mysql:
+    <<: *redmine
+    profiles: ["mysql"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      REDMINE_DB_MYSQL: mysql
+      REDMINE_DB_USERNAME: root
+      REDMINE_DB_PASSWORD: redmine
+      REDMINE_DB_DATABASE: redmine
+      REDMINE_DB_ENCODING: utf8mb4
+      RAILS_RELATIVE_URL_ROOT: /redmine
+      SECRET_KEY_BASE: attowbs-prod-check-nur-lokal-0123456789abcdef0123456789abcdef0123456789abcdef
+  pg:
+    image: postgres:17.9-alpine
+    profiles: ["pg"]
+    environment:
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: redmine
+      POSTGRES_DB: redmine
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redmine -d redmine"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mysql:
+    image: mariadb:11
+    profiles: ["mysql"]
+    environment:
+      MARIADB_ROOT_PASSWORD: redmine
+      MARIADB_DATABASE: redmine
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 60

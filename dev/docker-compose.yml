@@ -1,0 +1,46 @@
+# Entwicklungssystem für attoWBS. Start: dev/up
+name: attowbs
+services:
+  redmine:
+    build: .
+    image: attowbs-dev:7.0.4
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: development
+      ATTO_DB: pg
+      REDMINE_PLUGINS_MIGRATE: "1"
+      SECRET_KEY_BASE: attowbs-nur-fuer-die-lokale-entwicklung-0123456789abcdef0123456789abcdef
+    ports:
+      - "127.0.0.1:3777:3000"
+    volumes:
+      - ..:/usr/src/redmine/plugins/atto_wbs
+  db:
+    image: postgres:17.9-alpine
+    environment:
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: redmine
+      POSTGRES_DB: redmine_dev
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redmine -d redmine_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  mysql:
+    image: mariadb:11
+    profiles: ["mysql"]
+    environment:
+      MARIADB_ROOT_PASSWORD: redmine
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+volumes:
+  pgdata:
+  mysqldata:

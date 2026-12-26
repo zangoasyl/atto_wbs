@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Baut das Paket für die Auslieferung: pkg/atto_wbs-<version>.zip und .tar.gz.
+# Enthalten ist der eingecheckte Stand (HEAD) im Ordner atto_wbs/, ohne die
+# Entwicklungsdateien (siehe .gitattributes: export-ignore). Steht im
+# Arbeitsbaum etwas, das nicht eingecheckt ist – eine geänderte Datei oder eine
+# neue, die Git noch nicht kennt –, baut das Skript nichts: Das Paket enthielte
+# es stillschweigend nicht.
+#   dev/package          baut beide Dateien
+#   dev/package --list   zeigt nur, was hineinkäme; bricht nicht ab, nennt aber neue Dateien, die fehlen
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+archive() { git archive --worktree-attributes --prefix=atto_wbs/ "$@" HEAD; }
+names() { git -c core.quotePath=false "$@"; }
+# Neue Dateien: solche, die Git noch nicht kennt (ignorierte zählen nicht), und solche, die erst
+# vorgemerkt sind. Ein Verweis namens node_modules zählt nicht: So leiht sich ein Klon oder eine
+# zweite Arbeitskopie die Pakete des Hauptverzeichnisses, und .gitignore erfasst mit
+# „node_modules/“ nur echte Ordner.
+new_files() { names ls-files --others --exclude-standard --exclude=node_modules && names diff --name-only --diff-filter=A HEAD --; }
+changed_files() { names diff --name-only --diff-filter=a HEAD --; }
+# Käme der Pfad ins Paket, wäre er eingecheckt? export-ignore gilt für alles unter dem genannten Ordner.
+in_package() {
+  local path=$1
+  until [[ $(git check-attr export-ignore -- "$path") == *': set' ]]; do
+    [[ $path == */* ]] || return 0
+    path=${path%/*}
+  done
+  return 1
+}
+indent() { sed 's/^/  /'; }
+
+if [ "${1:-}" = "--list" ]; then
+  archive --format=tar | tar -t | grep -v '/$'
+  missing=$(new_files | while IFS= read -r file; do ! in_package "$file" || echo "$file"; done)
+  [ -z "$missing" ] || { echo "Hinweis: neu und nicht eingecheckt, deshalb nicht in der Liste:"; indent <<< "$missing"; } >&2
+  exit 0
+fi
+
+version=$(sed -n "s/.*VERSION = '\(.*\)'.*/\1/p" lib/atto_wbs.rb)
+[ -n "$version" ] || { echo "Version nicht gefunden (lib/atto_wbs.rb)." >&2; exit 1; }
+new=$(new_files)
+changed=$(changed_files)
+if [ -n "$new$changed" ]; then
+  {
+    echo "Das Paket enthält nur den eingecheckten Stand (HEAD), und im Arbeitsbaum ist nicht alles eingecheckt."
+    [ -z "$new" ] || { echo "Neu und nicht eingecheckt:"; indent <<< "$new"; }
+    [ -z "$changed" ] || { echo "Geändert und nicht eingecheckt:"; indent <<< "$changed"; }
+    echo "Erst einchecken. Was nicht ins Repository gehört, löschen oder in .gitignore eintragen."
+  } >&2
+  exit 1
+fi
+node frontend/check-bundle.mjs
+
+mkdir -p pkg
+archive --format=zip -o "pkg/atto_wbs-$version.zip"
+archive --format=tar.gz -o "pkg/atto_wbs-$version.tar.gz"
+echo "pkg/atto_wbs-$version.zip"
+echo "pkg/atto_wbs-$version.tar.gz"

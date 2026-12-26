@@ -1,0 +1,4 @@
+# Entwicklungssystem: E-Mails werden nicht verschickt, nur gesammelt.
+default:
+  email_delivery:
+    delivery_method: :test

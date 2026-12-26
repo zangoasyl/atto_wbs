@@ -1,0 +1,19 @@
+<% html_title l(:label_atto_wbs) %>
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'atto_wbs', plugin: 'atto_wbs', media: 'all' %>
+  <%= javascript_include_tag 'atto_wbs', plugin: 'atto_wbs', defer: true %>
+<% end %>
+
+<%= content_tag :div, '', id: 'atto-wbs', class: 'wbs-app',
+                data: { data_url: data_project_atto_wbs_path(@project),
+                        apply_url: apply_project_atto_wbs_path(@project),
+                        settle_url: settle_project_atto_wbs_path(@project),
+                        token_url: token_project_atto_wbs_path(@project),
+                        details_url: details_project_atto_wbs_path(@project),
+                        query_url: query_project_atto_wbs_path(@project),
+                        comment_url: comment_project_atto_wbs_path(@project),
+                        issues_url: issues_path,
+                        projects_url: projects_path,
+                        project_key: "p#{@project.id}",
+                        user_id: User.current.id } %>
+<script type="application/json" id="atto-wbs-i18n"><%= raw json_escape(@js_translations.to_json) %></script>
